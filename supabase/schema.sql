@@ -67,14 +67,14 @@ returns text language sql stable security definer set search_path = public as $$
 $$;
 
 create or replace function public.is_admin()
-returns boolean language sql stable as $$ select public.current_admin_role() is not null $$;
+returns boolean language sql stable set search_path = public as $$ select public.current_admin_role() is not null $$;
 
 create or replace function public.is_super_admin()
-returns boolean language sql stable as $$ select public.current_admin_role() = 'super_admin' $$;
+returns boolean language sql stable set search_path = public as $$ select public.current_admin_role() = 'super_admin' $$;
 
 -- Editors may change only title / title_en / summary / specs / reference_price.
 create or replace function public.enforce_editor_service_fields()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = public as $$
 begin
   if not public.is_super_admin() then
     if new.id is distinct from old.id
@@ -159,3 +159,7 @@ create policy "admins read quotes" on public.quote_requests for select to authen
 insert into public.admin_profiles (email, full_name, role)
 values ('info@burjalaali.com', 'المدير العام', 'super_admin')
 on conflict (email) do nothing;
+
+-- Only signed-in users need the role lookup (it returns the caller's own role only).
+revoke execute on function public.current_admin_role() from public, anon;
+grant execute on function public.current_admin_role() to authenticated;
