@@ -3,7 +3,7 @@ import { UserPlus, Trash2 } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { listAdmins, addAdmin, updateAdminRole, removeAdmin } from '../../services/contentService';
 import { ROLES } from '../../lib/permissions';
-import { Card, TextInput, Status, useAction, inputCls } from './ui';
+import { Card, TextInput, Status, useAction, inputCls, ConfirmButton } from './ui';
 
 const EMPTY = { name: '', email: '', password: '', role: 'editor' };
 
@@ -56,9 +56,9 @@ export default function AdminsTab() {
                 onChange={(e) => run(async () => setAdmins(await updateAdminRole(user, a.id, e.target.value, admins)), 'تم تحديث الصلاحية')}>
                 {Object.entries(ROLES).map(([k, r]) => <option key={k} value={k}>{r.label}</option>)}
               </select>
-              <button type="button" disabled={a.email === user.email} title="حذف"
-                onClick={() => window.confirm(`حذف المسؤول «${a.name}»؟`) && run(async () => setAdmins(await removeAdmin(user, a.id, admins)), 'تم الحذف')}
-                className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30 dark:hover:bg-red-950/40"><Trash2 className="h-4 w-4" /></button>
+              <ConfirmButton disabled={a.email === user.email} title="حذف" confirmText="حذف المسؤول؟"
+                onConfirm={() => run(async () => setAdmins(await removeAdmin(user, a.id, admins)), 'تم الحذف')}
+                className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30 dark:hover:bg-red-950/40"><Trash2 className="h-4 w-4" /></ConfirmButton>
             </li>
           ))}
         </ul>

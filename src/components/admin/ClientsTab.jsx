@@ -4,7 +4,7 @@ import { useSite } from '../../context/SiteContext';
 import { addClient, updateClient, deleteClient } from '../../services/contentService';
 import { can, PERMISSIONS } from '../../lib/permissions';
 import { CLIENT_CATEGORIES } from '../../data/companyData';
-import { Card, TextInput, Status, useAction, LockedNote, inputCls } from './ui';
+import { Card, TextInput, Status, useAction, LockedNote, inputCls, ConfirmButton } from './ui';
 
 const EMPTY = { name: '', category: 'gov', city: '', project: '' };
 const CATS = CLIENT_CATEGORIES.filter((c) => c.id !== 'all');
@@ -53,8 +53,8 @@ export default function ClientsTab() {
                 <>
                   <button type="button" title="تمييز" onClick={() => run(async () => setClients(await updateClient(user, { ...c, featured: !c.featured }, clients)), 'تم التحديث')}
                     className={`rounded-lg p-2 ${c.featured ? 'text-amber-500' : 'text-slate-400'} hover:bg-slate-100 dark:hover:bg-navy-900`}><Star className={`h-4 w-4 ${c.featured ? 'fill-amber-400' : ''}`} /></button>
-                  <button type="button" title="حذف" onClick={() => window.confirm(`حذف «${c.name}»؟`) && run(async () => setClients(await deleteClient(user, c.id, clients)), 'تم الحذف')}
-                    className="rounded-lg p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"><Trash2 className="h-4 w-4" /></button>
+                  <ConfirmButton title="حذف" confirmText="حذف؟" onConfirm={() => run(async () => setClients(await deleteClient(user, c.id, clients)), 'تم الحذف')}
+                    className="rounded-lg p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"><Trash2 className="h-4 w-4" /></ConfirmButton>
                 </>
               )}
             </li>

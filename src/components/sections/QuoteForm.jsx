@@ -44,6 +44,7 @@ export default function QuoteForm() {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState(false);
   const [sent, setSent] = useState('');
+  const [sentHref, setSentHref] = useState('');
 
   const set = (k) => (e) => {
     const next = { ...form, [k]: e.target.value };
@@ -85,15 +86,16 @@ export default function QuoteForm() {
     }
     const message = buildMessage();
     logQuoteRequest({ ...form, services: selectedServices, channel });
-    if (channel === 'whatsapp') {
-      window.open(waHref(settings.whatsapp, message), '_blank', 'noopener');
-    } else {
-      window.location.href = `mailto:${settings.email}?subject=${encodeURIComponent(`طلب تسعيرة — ${form.company || form.name}`)}&body=${encodeURIComponent(message)}`;
-    }
+    const href = channel === 'whatsapp'
+      ? waHref(settings.whatsapp, message)
+      : `mailto:${settings.email}?subject=${encodeURIComponent(`طلب تسعيرة — ${form.company || form.name}`)}&body=${encodeURIComponent(message)}`;
+    if (channel === 'whatsapp') window.open(href, '_blank', 'noopener');
+    else window.location.href = href;
+    setSentHref(href);
     setSent(channel);
   };
 
-  const reset = () => { setForm(EMPTY); setSelectedServices([]); setErrors({}); setTouched(false); setSent(''); };
+  const reset = () => { setSentHref(''); setForm(EMPTY); setSelectedServices([]); setErrors({}); setTouched(false); setSent(''); };
 
   return (
     <section id="quote" className="scroll-mt-20 bg-white py-20 dark:bg-navy-800 md:py-28">
@@ -107,7 +109,12 @@ export default function QuoteForm() {
             <p className="mt-2 text-slate-600 dark:text-slate-300">
               {sent === 'whatsapp' ? 'أكمل الإرسال من نافذة واتساب التي تم فتحها.' : `أكمل الإرسال من برنامج البريد إلى ${settings.email}.`} سيتواصل معك فريقنا قريباً.
             </p>
-            <button onClick={reset} className="mt-6 rounded-xl bg-navy-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-navy-900">طلب جديد</button>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={sentHref} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-brand px-6 py-3 font-bold text-white">
+                {sent === 'whatsapp' ? 'لم تُفتح واتساب؟ اضغط هنا' : 'لم يُفتح البريد؟ اضغط هنا'}
+              </a>
+              <button onClick={reset} className="rounded-xl bg-navy-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-navy-900">طلب جديد</button>
+            </div>
           </div>
         ) : (
           <form id="quote-form" noValidate onSubmit={(e) => { e.preventDefault(); submit('whatsapp'); }}

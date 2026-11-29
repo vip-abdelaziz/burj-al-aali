@@ -3,6 +3,7 @@ import { X, LogOut, Type, Layers, Briefcase, Settings, Users, Lock, ShieldCheck,
 import { useSite } from '../../context/SiteContext';
 import { can, PERMISSIONS, ROLES } from '../../lib/permissions';
 import { resetLocalData } from '../../services/contentService';
+import { ConfirmButton } from './ui';
 import AdminLogin from './AdminLogin';
 import TextsTab from './TextsTab';
 import ServicesTab from './ServicesTab';
@@ -69,8 +70,8 @@ function Dashboard() {
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={logout} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-600 dark:text-slate-200"><LogOut className="h-4 w-4" /> خروج</button>
           {dataMode === 'local' && user.role === 'super_admin' && (
-            <button type="button" onClick={() => { if (window.confirm('استعادة المحتوى الافتراضي لهذا المتصفح؟')) { resetLocalData(); window.location.reload(); } }}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold text-slate-500 hover:text-brand"><RotateCcw className="h-4 w-4" /> استعادة الافتراضي</button>
+            <ConfirmButton confirmText="استعادة؟" onConfirm={() => { resetLocalData(); window.location.reload(); }}
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold text-slate-500 hover:text-brand"><RotateCcw className="h-4 w-4" /> استعادة الافتراضي</ConfirmButton>
           )}
         </div>
       </aside>

@@ -94,3 +94,17 @@ export function LockedNote({ text = 'هذا القسم متاح للأدمن ا�
     </p>
   );
 }
+
+// Two-step inline confirmation (native confirm() is blocked in sandboxed previews).
+export function ConfirmButton({ onConfirm, confirmText = 'تأكيد؟', className = '', children, disabled, title }) {
+  const [armed, setArmed] = useState(false);
+  if (armed) {
+    return (
+      <span className="inline-flex items-center gap-1">
+        <button type="button" onClick={() => { setArmed(false); onConfirm(); }} className="rounded-lg bg-red-600 px-2.5 py-1.5 text-xs font-bold text-white">{confirmText}</button>
+        <button type="button" onClick={() => setArmed(false)} className="rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500">إلغاء</button>
+      </span>
+    );
+  }
+  return <button type="button" disabled={disabled} title={title} onClick={() => setArmed(true)} className={className}>{children}</button>;
+}
