@@ -3,7 +3,8 @@
 Corporate B2B website for **burjalaali.com**: React 18 + Vite + Tailwind CSS + lucide-react, with a built-in role-based admin dashboard and an optional Supabase backend.
 
 - Arabic-first (`dir="rtl"`, Cairo font), light mode by default + dark mode toggle
-- Sections: Hero · About/Vision · Services (specs modal + "طلب تسعيرة" per card) · Sectors · Filterable clients · RFQ form (WhatsApp / email) · Contact + Google Map · Footer
+- Sections: Hero (photo background, real logo) · Stats strip · About · Services (specs modal + «طلب عرض سعر») · Sectors · MEP · Certificates & reports (priced) · Free inspection request form · AMC maintenance plans · Works gallery · 71 clients (profile order, search + filter) · Why us · Accreditations · Leadership team · CTA band · RFQ form (WhatsApp / email) · Contact + Google Maps · Footer
+- One phone / WhatsApp number everywhere: +966 56 163 7871
 - Floating WhatsApp button, SEO meta, canonical, `Organization`/`LocalBusiness` JSON-LD, `robots.txt`, `sitemap.xml`
 - Admin dashboard (footer → «دخول الإدارة») with two roles enforced in the UI, in the service layer **and** in Supabase RLS
 
@@ -36,7 +37,10 @@ src/
   lib/supabase.js              Safe client init (null when env keys are missing)
   lib/permissions.js           RBAC matrix (single source of truth)
   lib/contact.js               tel / WhatsApp / Maps link helpers
-  services/contentService.js   Async CRUD + auth; Supabase or local fallback
+  data/extraContent.js         Owner-approved copy for the v3 sections (hero, certificates, team, clients…)
+  services/contentService.js   Async CRUD + auth + image upload; Supabase or local fallback
+  services/collections.js      One config per editable list (table, permissions, editor fields)
+  lib/asset.js                 Resolves public/ images (embedded copies in the single-file preview)
   context/SiteContext.jsx      Reactive store, theme, session, quote preselection
   components/brand/            SVG logo, WhatsApp icon
   components/layout/           Navbar, Footer, FloatingWhatsApp
@@ -56,6 +60,12 @@ src/
 | Edit / delete / feature existing clients | ✅ | — |
 | Contact details, WhatsApp, address, global price display | ✅ | — |
 | Add / remove admins, change roles | ✅ | — |
+| Certificates, AMC plans, MEP: edit texts and prices | ✅ | ✅ |
+| Certificates, AMC plans, MEP: add / delete / reorder, show/hide price, featured plan | ✅ | — |
+| Team, gallery, accreditations: edit names, bios, captions, texts | ✅ | ✅ |
+| Team, gallery, accreditations: add / delete / reorder, upload or change photos | ✅ | — |
+
+The same rules are enforced in three places: the dashboard UI, `src/services/contentService.js` (`assertCan`), and Supabase (RLS policies + `enforce_editor_fields` triggers in `supabase/schema.sql`).
 
 ## Deploy: GitHub → Vercel (about 2 minutes)
 
@@ -74,10 +84,24 @@ src/
 
 RFQ submissions are also stored in `quote_requests` when Supabase is connected (readable by admins only).
 
+### Updating an existing Supabase database
+
+`supabase/schema.sql` is idempotent: running it again on a database created with the first version adds the new tables (certificates, maintenance_plans, mep_groups, team_members, gallery_items, accreditations), the `site-images` storage bucket and their policies, without touching existing rows. Then run `supabase/seed.sql`; rows that already exist are kept.
+
+## Open decisions for the owner
+
+1. **Domain**: SEO, canonical link and sitemap point to `burjalaali.com`, but the company's older site is `borjalaali.com` (with an "o"). Confirm which domain the company owns before deploying.
+2. **Demo admin accounts** (`Super@2025` / `Editor@2025`) only exist in demo mode. The live site must run with the Supabase keys set, otherwise anyone could log in with them.
+3. **Certificate prices** (150 / from 350 / 400 SAR) come from the v3 prototype and still need the business's final confirmation. Edit them in Admin → الشهادات والتقارير.
+4. **Gallery photos** are real work photos from the company profile; replace them with higher-resolution ones from Admin → أعمالنا whenever available.
+5. **"UL" mentions**: removed from the services subtitle as requested. It still appears in the compliance chips (`COMPLIANCE` in `companyData.js`), the kitchen-suppression service ("UL 300") and the why-us item "تقنيات حديثة" ("UL / FM"). Remove them too only if the owner confirms.
+6. **Address spelling**: the site shows «مركز السيدير» (from the original brief); the owner's v3 file says «مركز سوليدير». Confirm which spelling is correct (Admin → الإعدادات العامة).
+7. A bilingual Arabic/English toggle was not requested and is not included.
+
 ## Single-file preview
 
 ```bash
 npm run build:preview
 ```
 
-Writes `dist-preview/index.html`, a self-contained page (all JS and CSS inlined) you can open directly or drop into any static preview.
+Writes `preview/burj-al-aali-preview.html`: one self-contained page (JS, CSS and all images embedded, always demo mode) you can open directly or share as a preview.

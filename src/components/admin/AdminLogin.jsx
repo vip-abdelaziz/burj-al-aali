@@ -22,7 +22,7 @@ export default function AdminLogin() {
   return (
     <div className="mx-auto max-w-md py-4">
       <div className="text-center">
-        <LogoMark className="mx-auto h-16 w-16" />
+        <LogoMark className="mx-auto h-16 w-auto" />
         <h2 className="mt-3 text-xl font-extrabold text-navy-900 dark:text-white">لوحة تحكم برج الأعالي</h2>
         <p className="mt-1 text-sm text-slate-500">سجّل الدخول لإدارة محتوى الموقع</p>
       </div>

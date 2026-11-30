@@ -24,7 +24,7 @@ export default function ServicesTab() {
         {manager && <button type="button" onClick={add} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold dark:border-slate-600 dark:text-white"><Plus className="h-4 w-4" /> خدمة جديدة</button>}
         <SaveButton busy={busy} onClick={save} /></div>}>
       {!manager && <div className="mb-4"><LockedNote text="صلاحيتك: تعديل اسم الخدمة ووصفها ومواصفاتها والسعر الاسترشادي. الإضافة والحذف وإظهار الأسعار للأدمن الأساسي." /></div>}
-      {!settings.showPrices && <p className="mb-4 text-xs text-slate-500">عرض الأسعار متوقف حالياً من الإعدادات العامة؛ يظهر زر «طلب تسعيرة» فقط للزوار.</p>}
+      {!settings.showPrices && <p className="mb-4 text-xs text-slate-500">عرض الأسعار متوقف حالياً من الإعدادات العامة؛ يظهر زر «طلب عرض سعر» فقط للزوار.</p>}
       <div className="space-y-3">
         {draft.map((s) => (
           <div key={s.id} className="rounded-xl border border-slate-200 dark:border-slate-700">

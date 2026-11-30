@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, LogOut, Type, Layers, Briefcase, Settings, Users, Lock, ShieldCheck, Check, Minus, RotateCcw } from 'lucide-react';
+import { X, LogOut, Type, Layers, Briefcase, Settings, Users, Lock, ShieldCheck, Check, Minus, RotateCcw, FileBadge, Wrench, Plug, Images, UserSquare2, BadgeCheck } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { can, PERMISSIONS, ROLES } from '../../lib/permissions';
 import { resetLocalData } from '../../services/contentService';
@@ -10,21 +10,31 @@ import ServicesTab from './ServicesTab';
 import ClientsTab from './ClientsTab';
 import SettingsTab from './SettingsTab';
 import AdminsTab from './AdminsTab';
+import { CertsTab, PlansTab, MepTab, TeamTab, GalleryTab, AccredTab } from './collectionTabs';
 
 const TABS = [
   { id: 'texts', label: 'النصوص', icon: Type, perm: PERMISSIONS.EDIT_TEXTS, Cmp: TextsTab },
   { id: 'services', label: 'الخدمات والأسعار', icon: Layers, perm: PERMISSIONS.EDIT_SERVICES, Cmp: ServicesTab },
+  { id: 'certs', label: 'الشهادات والتقارير', icon: FileBadge, perm: PERMISSIONS.EDIT_SERVICES, Cmp: CertsTab },
+  { id: 'plans', label: 'عقود الصيانة', icon: Wrench, perm: PERMISSIONS.EDIT_SERVICES, Cmp: PlansTab },
+  { id: 'mep', label: 'أعمال MEP', icon: Plug, perm: PERMISSIONS.EDIT_SERVICES, Cmp: MepTab },
+  { id: 'gallery', label: 'أعمالنا (الصور)', icon: Images, perm: PERMISSIONS.EDIT_TEXTS, Cmp: GalleryTab },
   { id: 'clients', label: 'المشاريع والعملاء', icon: Briefcase, perm: PERMISSIONS.ADD_CLIENTS, Cmp: ClientsTab },
+  { id: 'accred', label: 'الاعتمادات', icon: BadgeCheck, perm: PERMISSIONS.EDIT_TEXTS, Cmp: AccredTab },
+  { id: 'team', label: 'فريق القيادة', icon: UserSquare2, perm: PERMISSIONS.EDIT_TEXTS, Cmp: TeamTab },
   { id: 'settings', label: 'الإعدادات العامة', icon: Settings, perm: PERMISSIONS.EDIT_SETTINGS, Cmp: SettingsTab },
   { id: 'admins', label: 'إدارة المسؤولين', icon: Users, perm: PERMISSIONS.MANAGE_ADMINS, Cmp: AdminsTab },
 ];
 
 const PERM_LABELS = [
   [PERMISSIONS.EDIT_TEXTS, 'تعديل النصوص'],
-  [PERMISSIONS.EDIT_SERVICES, 'تعديل الخدمات والأسعار والأسماء'],
+  [PERMISSIONS.EDIT_SERVICES, 'تعديل الخدمات والشهادات والعقود وأسعارها'],
   [PERMISSIONS.ADD_CLIENTS, 'إضافة مشاريع وعملاء'],
-  [PERMISSIONS.MANAGE_SERVICES, 'إضافة/حذف الخدمات وإظهار الأسعار'],
+  [PERMISSIONS.MANAGE_SERVICES, 'إضافة/حذف الخدمات والشهادات والعقود وإظهار الأسعار'],
   [PERMISSIONS.MANAGE_CLIENTS, 'تعديل/حذف العملاء'],
+  [PERMISSIONS.MANAGE_TEAM, 'إضافة/حذف أعضاء الفريق وصورهم'],
+  [PERMISSIONS.MANAGE_GALLERY, 'إضافة/حذف صور الأعمال'],
+  [PERMISSIONS.MANAGE_ACCREDITATIONS, 'إضافة/حذف الاعتمادات'],
   [PERMISSIONS.EDIT_SETTINGS, 'بيانات التواصل والإعدادات'],
   [PERMISSIONS.MANAGE_ADMINS, 'إدارة المسؤولين والصلاحيات'],
 ];

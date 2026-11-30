@@ -14,6 +14,9 @@ export const PERMISSIONS = {
   MANAGE_CLIENTS: 'manage_clients', // edit / delete existing clients
   EDIT_SETTINGS: 'edit_settings', // contact details, global price display, brand settings
   MANAGE_ADMINS: 'manage_admins', // add / remove admins and change roles
+  MANAGE_TEAM: 'manage_team', // add / delete / reorder leadership cards, change photos
+  MANAGE_GALLERY: 'manage_gallery', // add / delete / reorder work photos
+  MANAGE_ACCREDITATIONS: 'manage_accreditations', // add / delete / reorder accreditation cards
 };
 
 const MATRIX = {
@@ -33,6 +36,3 @@ export class PermissionError extends Error {
 export const assertCan = (actor, permission) => {
   if (!can(actor?.role, permission)) throw new PermissionError(permission);
 };
-
-// Fields an editor may change on a service/product. Everything else is kept as-is.
-export const EDITOR_SERVICE_FIELDS = ['title', 'titleEn', 'summary', 'specs', 'referencePrice'];

@@ -1,6 +1,13 @@
 // Default content for the whole site. Everything here can be overridden live from
 // the Admin Dashboard (and persisted to Supabase when configured).
 
+import {
+  HERO, STATS_STRIP, ABOUT_EXTRA, MEP_GROUPS, CERTIFICATES, INSPECTION, MAINTENANCE_PLANS, MAINTENANCE_NOTE,
+  WORKS_GALLERY, TEAM, WHY_US, ACCREDITATIONS, ACCREDITATIONS_NOTE, CTA_BAND, ALL_CLIENTS, NAV_LINKS_V3,
+} from './extraContent.js';
+
+export { INSPECTION, CTA_BAND };
+
 export const SITE_URL = 'https://burjalaali.com';
 
 export const DEFAULT_SETTINGS = {
@@ -10,43 +17,52 @@ export const DEFAULT_SETTINGS = {
   shortEn: 'BURJ AL AAALI',
   domain: 'burjalaali.com',
   email: 'info@burjalaali.com',
-  phones: ['+966 56 673 3400', '+966 56 899 2558', '+966 54 566 3275'],
-  whatsapp: '966566733400',
+  // Owner decision (2026-11-30): one number only, used for calls and WhatsApp.
+  phones: ['+966 56 163 7871'],
+  whatsapp: '966561637871',
   addressAr: 'المملكة العربية السعودية - جدة - حي العزيزية - شارع غرناطة - مركز السيدير',
   addressEn: 'KSA - Jeddah - Al Aziziyah District - Granada Street - Solidere Center',
   mapQuery: 'Granada Street, Al Aziziyah, Jeddah, Saudi Arabia',
+  mapsUrl: 'https://maps.app.goo.gl/3PRZDQ3pSYM5DCTTA',
   showPrices: false,
 };
 
+// Every string here (and the two lists) is editable from Admin → النصوص.
 export const DEFAULT_TEXTS = {
-  heroBadge: 'تغطية شاملة لجميع مناطق المملكة العربية السعودية',
-  heroTitle: 'برج الأعالي… أمانك يبدأ من هنا',
-  heroSubtitle: 'نُصمّم الأمان ونحمي المكان',
-  heroDescription:
-    'شريككم الهندسي في توريد وتركيب وتشغيل وصيانة أنظمة الإطفاء والإنذار المبكر والسلامة، وإنهاء معاملات واعتمادات الدفاع المدني للشركات والمنشآت التجارية والصحية والصناعية وفق الكود السعودي SBC ومعايير NFPA.',
+  heroBadge: HERO.badge,
+  heroTitle: HERO.title,
+  heroSubtitle: HERO.accent,
+  heroDescription: HERO.description,
   aboutTitle: 'من نحن',
-  aboutBody:
-    'مؤسسة برج الأعالي للأمن والسلامة مؤسسة سعودية متخصصة في حلول الحماية من الحريق وأنظمة السلامة والأمن، مقرها جدة وتخدم عملاءها في جميع مناطق المملكة. نقدم خدماتنا للشركات وأصحاب المنشآت من مرحلة التصميم والتوريد حتى التركيب والتشغيل والصيانة الدورية، مع الالتزام الكامل بالكود السعودي للبناء SBC ومعايير NFPA وUL وASTM واشتراطات المديرية العامة للدفاع المدني.',
+  aboutHeading: ABOUT_EXTRA.title,
+  aboutLead: ABOUT_EXTRA.lead,
+  aboutBody: ABOUT_EXTRA.body,
+  aboutBody2: ABOUT_EXTRA.body2,
+  aboutSectors: ABOUT_EXTRA.sectors,
   vision:
     'أن نكون الخيار الأول للشركات والمنشآت في المملكة في مجال أنظمة الأمن والسلامة، عبر حلول هندسية موثوقة تحمي الأرواح والممتلكات وتدعم مستهدفات رؤية المملكة 2030.',
   mission:
     'تقديم أنظمة حماية متكاملة بأعلى معايير الجودة، بفريق فني مؤهل وتقنيات حديثة، وسرعة في التنفيذ والاستجابة، مع إنهاء اعتمادات الدفاع المدني بكفاءة.',
   goals:
     'رفع مستوى السلامة في المنشآت، الالتزام بالأنظمة والاشتراطات المحلية والدولية، وبناء شراكات طويلة الأمد قائمة على الثقة وجودة الخدمة.',
+  inspectionBadge: INSPECTION.badge,
+  inspectionTitle: INSPECTION.title,
+  inspectionIntro: INSPECTION.intro,
+  inspectionNote: INSPECTION.note,
+  maintenanceNote: MAINTENANCE_NOTE,
+  accreditationsNote: ACCREDITATIONS_NOTE,
+  ctaTitle: CTA_BAND.title,
+  ctaText: CTA_BAND.text,
+  workingHours: 'السبت – الخميس · واستجابة للطوارئ على مدار الساعة',
   quoteIntro:
     'أخبرنا عن منشأتك والأنظمة المطلوبة، وسيتواصل معك فريقنا الهندسي بعرض سعر مفصل خلال يوم عمل.',
   footerAbout:
     'حلول متكاملة لأنظمة الإطفاء والإنذار والسلامة واعتمادات الدفاع المدني في جميع مناطق المملكة العربية السعودية.',
+  statsStrip: STATS_STRIP,
+  whyUs: WHY_US,
 };
 
 export const COMPLIANCE = ['SBC', 'NFPA', 'NFPA 101', 'UL', 'ASTM', 'UBC', 'الدفاع المدني'];
-
-export const STRENGTHS = [
-  { icon: 'Zap', title: 'القوة والكفاءة', text: 'فرق تنفيذ ميدانية قادرة على إدارة مشاريع متعددة في وقت واحد وبجداول زمنية دقيقة.' },
-  { icon: 'Award', title: 'الخبرة الواسعة', text: 'سجل حافل مع جهات حكومية وبنوك ومستشفيات وفنادق ومصانع في مختلف مناطق المملكة.' },
-  { icon: 'Cpu', title: 'التقنيات الحديثة', text: 'أنظمة معنونة وذكية وغازات نظيفة معتمدة عالمياً من موردين موثوقين.' },
-  { icon: 'ShieldCheck', title: 'الالتزام التام', text: 'تنفيذ مطابق لاشتراطات الدفاع المدني والكود السعودي ومعايير NFPA وUL.' },
-];
 
 export const DEFAULT_SERVICES = [
   {
@@ -170,26 +186,51 @@ export const CLIENT_CATEGORIES = [
   { id: 'gov', label: 'البنوك والجهات الحكومية' },
   { id: 'medical', label: 'القطاع الطبي' },
   { id: 'hospitality', label: 'الضيافة والترفيه' },
-  { id: 'industrial', label: 'الصناعة والمقاولات والتجزئة' },
+  { id: 'industrial', label: 'الصناعة والمقاولات والتجارة' },
+  { id: 'services', label: 'الخدمات والعقار والاستشارات' },
 ];
 
-// Notable clients from the company profile. Add the rest of the client list
-// here or from the Admin Dashboard → "المشاريع والعملاء".
-export const DEFAULT_CLIENTS = [
-  { id: 'c1', name: 'بنك البلاد', category: 'gov', city: 'جدة', featured: true },
-  { id: 'c2', name: 'هيئة الهلال الأحمر السعودي', category: 'gov', city: 'جدة', featured: true },
-  { id: 'c3', name: 'المركز الوطني للأرصاد', category: 'gov', city: 'جدة', featured: true },
-  { id: 'c4', name: 'جلاكسو سميث كلاين', category: 'medical', city: 'جدة', featured: true },
-  { id: 'c5', name: 'عيادات رام الطبية', category: 'medical', city: 'جدة', featured: true },
-  { id: 'c6', name: 'فنادق راديسون بلو', category: 'hospitality', city: 'جدة', featured: true },
-  { id: 'c7', name: 'كمبينسكي ينبع', category: 'hospitality', city: 'ينبع', featured: true },
-  { id: 'c8', name: 'هوليداي إن', category: 'hospitality', city: 'جدة', featured: true },
-  { id: 'c9', name: 'فوكو', category: 'hospitality', city: 'جدة', featured: false },
-  { id: 'c10', name: 'هايبربيس بوليفارد سيتي الرياض', category: 'hospitality', city: 'الرياض', featured: true },
-  { id: 'c11', name: 'مجموعة عبد المحسن الحكير', category: 'hospitality', city: 'جدة', featured: true },
-  { id: 'c12', name: 'أسواق عبد الله العثيم', category: 'industrial', city: 'جدة', featured: true },
-  { id: 'c13', name: 'مصنع مراعي الوطن', category: 'industrial', city: 'جدة', featured: true },
-];
+// Sector per client name; names not listed here fall under الصناعة والمقاولات والتجارة.
+const CLIENT_SECTOR = {
+  gov: ['المركز الوطني للأرصاد الجوية', 'بنك البلاد', 'هيئة الهلال الأحمر'],
+  medical: ['شركة عيادات رام الطبية', 'مجمع عيادات رام للجلدية والأسنان', 'عيادات الصفوة الطبية', 'عيادات فيتالي الطبية',
+    'شركة الإشراقات الصحية الأهلية', 'شركة الإسكان الطبي', 'شركة حيوية الجمال الطبية', 'شركة جلاكسو سميث كلاين'],
+  hospitality: ['الشركة العربية الراقية لخدمات السفر', 'شركة مجموعة عبد المحسن الحكير للتنمية والسياحة', 'فندق راديسون بلو الكورنيش',
+    'فندق راديسون بلو بلازا', 'قاعة راديسون النسيم', 'فندق كيمبنش ينبع', 'فندق هوليداي ان', 'فندق WA', 'فندق فوكو',
+    'مؤسسة الجمل الصغير للترفيه', 'هايبر سبيس - البوليفارد سيتي الرياض'],
+  services: ['شركة مدرسة المعرفة العالمية المحدودة', 'شركة ملتقى التجار لحاضنات ومسرعات الأعمال',
+    'شركة ديار الرأفة للاستثمار والتطوير العقاري المحدودة', 'شركة فنون الهندسة', 'شركة بيتس أرابيا', 'شركة المنطقة السادسة للخدمات التجارية',
+    'شركة رئال للتطوير العقاري', 'شركة سكوير روت للخدمات اللوجستية', 'شركة سكوير روت للخدمات البحرية', 'شركة إيرون ماونتن المحدودة',
+    'شركة الخبراء المميزين للاستشارات الهندسية', 'شركة فئة للاستشارات الهندسية', 'شركة سي بي آر إي للخدمات الاستشارية المحدودة',
+    'شركة العوفي للشحن العالمي', 'شركة الساقية الذهبية'],
+};
+// The clients that were already featured before the full list was added.
+const FEATURED = new Set(['المركز الوطني للأرصاد الجوية', 'بنك البلاد', 'هيئة الهلال الأحمر', 'شركة عيادات رام الطبية',
+  'شركة جلاكسو سميث كلاين', 'شركة مجموعة عبد المحسن الحكير للتنمية والسياحة', 'أسواق عبدالله العثيم - المنطقة الغربية',
+  'فندق راديسون بلو الكورنيش', 'فندق راديسون بلو بلازا', 'فندق كيمبنش ينبع', 'فندق هوليداي ان',
+  'مصنع مراعي الوطن للصناعات الغذائية', 'هايبر سبيس - البوليفارد سيتي الرياض']);
+
+const sectorOf = (name) => Object.keys(CLIENT_SECTOR).find((k) => CLIENT_SECTOR[k].includes(name)) || 'industrial';
+const pad = (n) => String(n).padStart(2, '0');
+
+// Kept in the exact order of the company profile (ALL_CLIENTS) — never re-sorted in code.
+export const DEFAULT_CLIENTS = ALL_CLIENTS.map((name, i) => ({
+  id: `cl-${pad(i + 1)}`,
+  name,
+  category: sectorOf(name),
+  city: '',
+  project: '',
+  featured: FEATURED.has(name),
+  sortOrder: i,
+}));
+
+/* ------------------------- new editable collections ------------------------- */
+export const DEFAULT_CERTIFICATES = CERTIFICATES.map((c, i) => ({ id: `cert-${i + 1}`, showPrice: true, ...c, sortOrder: i }));
+export const DEFAULT_PLANS = MAINTENANCE_PLANS.map((p, i) => ({ id: `amc-${i + 1}`, featured: false, ...p, sortOrder: i }));
+export const DEFAULT_TEAM = TEAM.map((t, i) => ({ id: `team-${i + 1}`, name: t.name, role: t.role, bio: t.bio, photoUrl: `/images/team/${t.photo}`, sortOrder: i }));
+export const DEFAULT_GALLERY = WORKS_GALLERY.map((g, i) => ({ id: `work-${i + 1}`, imageUrl: `/images/gallery/${g.file}`, caption: g.caption, sortOrder: i }));
+export const DEFAULT_ACCREDITATIONS = ACCREDITATIONS.map((a, i) => ({ id: `accred-${i + 1}`, ...a, sortOrder: i }));
+export const DEFAULT_MEP = MEP_GROUPS.map((g, i) => ({ id: `mep-${i + 1}`, ...g, sortOrder: i }));
 
 export const KSA_REGIONS = [
   'منطقة مكة المكرمة (جدة، مكة، الطائف)',
@@ -209,14 +250,7 @@ export const KSA_REGIONS = [
 
 export const FACILITY_SIZES = ['أقل من 500 م²', '500 - 2,000 م²', '2,000 - 10,000 م²', 'أكثر من 10,000 م²', 'عدة مواقع / فروع'];
 
-export const NAV_LINKS = [
-  { href: '#home', label: 'الرئيسية' },
-  { href: '#about', label: 'من نحن' },
-  { href: '#services', label: 'خدماتنا' },
-  { href: '#sectors', label: 'القطاعات' },
-  { href: '#clients', label: 'عملاؤنا' },
-  { href: '#contact', label: 'تواصل معنا' },
-];
+export const NAV_LINKS = NAV_LINKS_V3;
 
 // Demo accounts for local mode only (no Supabase). In production, accounts live in
 // Supabase Auth + the `admin_profiles` table and these are never used.

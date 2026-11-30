@@ -4,13 +4,14 @@
 // Every mutation also checks RBAC client-side so the UI and data layer agree.
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { assertCan, PERMISSIONS, EDITOR_SERVICE_FIELDS, can } from '../lib/permissions';
-import { DEFAULT_SETTINGS, DEFAULT_TEXTS, DEFAULT_SERVICES, DEFAULT_CLIENTS, DEMO_ADMINS } from '../data/companyData';
+import { assertCan, PERMISSIONS, can } from '../lib/permissions';
+import { DEFAULT_SETTINGS, DEFAULT_TEXTS, DEFAULT_CLIENTS, DEMO_ADMINS } from '../data/companyData';
+import { COLLECTIONS, COLLECTION_KEYS, toRow, fromRow, editorColumns } from './collections';
 
 export const mode = isSupabaseConfigured ? 'supabase' : 'local';
 
 /* ----------------------------- local storage ----------------------------- */
-const LS_KEY = 'burj-cms-v1';
+const LS_KEY = 'burj-cms-v2';
 const LS_SESSION = 'burj-cms-session';
 
 const readLocal = () => {
@@ -29,37 +30,8 @@ const writeLocal = (patch) => {
 };
 const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(16).slice(2)}`);
 
-const localDefaults = () => ({
-  settings: DEFAULT_SETTINGS,
-  texts: DEFAULT_TEXTS,
-  services: DEFAULT_SERVICES,
-  clients: DEFAULT_CLIENTS,
-  admins: DEMO_ADMINS,
-});
-
-/* ------------------------------ row mappers ------------------------------ */
-const serviceFromRow = (r) => ({
-  id: r.id,
-  icon: r.icon,
-  title: r.title,
-  titleEn: r.title_en,
-  summary: r.summary,
-  specs: r.specs || [],
-  referencePrice: r.reference_price ?? '',
-  showPrice: r.show_price,
-  sortOrder: r.sort_order,
-});
-const serviceToRow = (s, i) => ({
-  id: s.id,
-  icon: s.icon,
-  title: s.title,
-  title_en: s.titleEn,
-  summary: s.summary,
-  specs: s.specs,
-  reference_price: s.referencePrice === '' ? null : s.referencePrice,
-  show_price: Boolean(s.showPrice),
-  ...(i !== undefined ? { sort_order: i } : {}),
-});
+const clientFromRow = (r) => ({ ...r, sortOrder: r.sort_order ?? 0 });
+const clientToRow = ({ sortOrder, ...c }) => ({ ...c, category: c.category || null, sort_order: sortOrder ?? 0 });
 const adminFromRow = (r) => ({ id: r.email, name: r.full_name, email: r.email, role: r.role });
 
 const unwrap = ({ data, error }) => {
@@ -70,30 +42,32 @@ const unwrap = ({ data, error }) => {
 /* --------------------------------- load --------------------------------- */
 export async function loadAll() {
   if (mode === 'local') {
-    const d = localDefaults();
     const s = readLocal();
     return {
-      settings: { ...d.settings, ...s.settings },
-      texts: { ...d.texts, ...s.texts },
-      services: s.services || d.services,
-      clients: s.clients || d.clients,
-      admins: s.admins || d.admins,
+      settings: { ...DEFAULT_SETTINGS, ...s.settings },
+      texts: { ...DEFAULT_TEXTS, ...s.texts },
+      clients: s.clients || DEFAULT_CLIENTS,
+      admins: s.admins || DEMO_ADMINS,
+      ...Object.fromEntries(COLLECTION_KEYS.map((k) => [k, s[k] || COLLECTIONS[k].defaults])),
     };
   }
-  const [content, services, clients] = await Promise.all([
+  const [content, clients, ...lists] = await Promise.all([
     supabase.from('site_content').select('key, value'),
-    supabase.from('services_products').select('*').order('sort_order'),
-    supabase.from('projects_clients').select('*').order('created_at'),
+    supabase.from('projects_clients').select('*').order('sort_order').order('created_at'),
+    ...COLLECTION_KEYS.map((k) => supabase.from(COLLECTIONS[k].table).select('*').order('sort_order')),
   ]);
   const kv = Object.fromEntries((unwrap(content) || []).map((r) => [r.key, r.value]));
-  const svc = unwrap(services) || [];
   const cl = unwrap(clients) || [];
   return {
     settings: { ...DEFAULT_SETTINGS, ...kv.settings },
     texts: { ...DEFAULT_TEXTS, ...kv.texts },
-    services: svc.length ? svc.map(serviceFromRow) : DEFAULT_SERVICES,
-    clients: cl.length ? cl : DEFAULT_CLIENTS,
+    clients: cl.length ? cl.map(clientFromRow) : DEFAULT_CLIENTS,
     admins: [],
+    // A table that is still empty falls back to the built-in content.
+    ...Object.fromEntries(COLLECTION_KEYS.map((k, i) => {
+      const rows = unwrap(lists[i]) || [];
+      return [k, rows.length ? rows.map((r) => fromRow(COLLECTIONS[k], r)) : COLLECTIONS[k].defaults];
+    })),
   };
 }
 
@@ -151,44 +125,48 @@ export async function saveSettings(actor, settings) {
   unwrap(await supabase.from('site_content').upsert({ key: 'settings', value: settings, updated_by: actor.email }));
 }
 
-/* ---------------------------- services/products --------------------------- */
-// Editors may only change whitelisted fields of an existing service.
-export function sanitizeServiceUpdate(actor, current, next) {
-  if (can(actor?.role, PERMISSIONS.MANAGE_SERVICES)) return next;
-  assertCan(actor, PERMISSIONS.EDIT_SERVICES);
-  const allowed = Object.fromEntries(EDITOR_SERVICE_FIELDS.map((f) => [f, next[f]]));
-  return { ...current, ...allowed };
-}
+/* --------------------------- editable collections -------------------------- */
+// Generic save for services, certificates, plans, MEP, team, gallery, accreditations.
+// Editors may only change whitelisted fields of existing items; adding, deleting and
+// reordering need the collection's manage permission. RLS mirrors this server-side.
+export async function saveCollection(actor, key, items, previous) {
+  const cfg = COLLECTIONS[key];
+  assertCan(actor, cfg.editPerm);
+  const isManager = can(actor.role, cfg.managePerm);
+  const prevById = Object.fromEntries(previous.map((p) => [p.id, p]));
+  const added = items.filter((i) => !prevById[i.id]);
+  const removed = previous.filter((p) => !items.some((i) => i.id === p.id));
+  const reordered = items.some((i, idx) => previous[idx]?.id !== i.id);
+  if (!isManager && (added.length || removed.length || reordered)) assertCan(actor, cfg.managePerm);
 
-export async function saveServices(actor, services, previous) {
-  assertCan(actor, PERMISSIONS.EDIT_SERVICES);
-  const prevById = Object.fromEntries(previous.map((s) => [s.id, s]));
-  const isManager = can(actor.role, PERMISSIONS.MANAGE_SERVICES);
-  const added = services.filter((s) => !prevById[s.id]);
-  const removed = previous.filter((p) => !services.some((s) => s.id === p.id));
-  if (!isManager && (added.length || removed.length)) assertCan(actor, PERMISSIONS.MANAGE_SERVICES);
-  const safe = services.map((s) => (prevById[s.id] ? sanitizeServiceUpdate(actor, prevById[s.id], s) : s));
+  const safe = isManager
+    ? items.map((i, idx) => ({ ...i, sortOrder: idx }))
+    : items.map((i) => ({ ...prevById[i.id], ...Object.fromEntries(cfg.editorFields.map((f) => [f, i[f]])) }));
 
   if (mode === 'local') {
-    writeLocal({ services: safe });
+    writeLocal({ [key]: safe });
     return safe;
   }
   if (isManager) {
-    if (removed.length) unwrap(await supabase.from('services_products').delete().in('id', removed.map((r) => r.id)));
-    unwrap(await supabase.from('services_products').upsert(safe.map(serviceToRow)));
+    if (removed.length) unwrap(await supabase.from(cfg.table).delete().in('id', removed.map((r) => r.id)));
+    unwrap(await supabase.from(cfg.table).upsert(safe.map((i) => toRow(cfg, i))));
   } else {
     // Editors: plain UPDATEs of whitelisted columns (RLS forbids them INSERT/upsert).
-    const changed = safe.filter((s) => JSON.stringify(s) !== JSON.stringify(prevById[s.id]));
-    for (const s of changed) {
-      const { title, title_en, summary, specs, reference_price } = serviceToRow(s);
-      unwrap(await supabase.from('services_products').update({ title, title_en, summary, specs, reference_price }).eq('id', s.id));
+    const cols = editorColumns(cfg);
+    for (const i of safe.filter((x) => JSON.stringify(x) !== JSON.stringify(prevById[x.id]))) {
+      const row = toRow(cfg, i);
+      unwrap(await supabase.from(cfg.table).update(Object.fromEntries(cols.map((c) => [c, row[c] ?? null]))).eq('id', i.id));
     }
   }
   return safe;
 }
 
+export const saveServices = (actor, services, previous) => saveCollection(actor, 'services', services, previous);
+
+export const newId = (prefix) => `${prefix}-${uid().slice(0, 8)}`;
+
 export const newService = () => ({
-  id: uid(),
+  id: newId('svc'),
   icon: 'ShieldCheck',
   title: 'خدمة جديدة',
   titleEn: 'New Service',
@@ -198,24 +176,61 @@ export const newService = () => ({
   showPrice: false,
 });
 
+/* --------------------------------- images -------------------------------- */
+// Shrinks a photo in the browser (keeps localStorage small in demo mode and uploads fast).
+function compressImage(file, maxSide = 1200, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(img.src);
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('تعذر معالجة الصورة'))), 'image/jpeg', quality);
+    };
+    img.onerror = () => reject(new Error('الملف ليس صورة صالحة'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+const blobToDataUrl = (blob) => new Promise((resolve) => {
+  const r = new FileReader();
+  r.onload = () => resolve(r.result);
+  r.readAsDataURL(blob);
+});
+
+// Returns a URL to store on the item. Supabase: public URL in the `site-images` bucket.
+export async function uploadImage(actor, file, folder, permission) {
+  assertCan(actor, permission);
+  if (!file?.type?.startsWith('image/')) throw new Error('اختر ملف صورة (JPG أو PNG)');
+  const blob = await compressImage(file);
+  if (mode === 'local') return blobToDataUrl(blob);
+  const path = `${folder}/${uid()}.jpg`;
+  unwrap(await supabase.storage.from('site-images').upload(path, blob, { contentType: 'image/jpeg', upsert: false }));
+  return supabase.storage.from('site-images').getPublicUrl(path).data.publicUrl;
+}
+
 /* ----------------------------- projects/clients ---------------------------- */
 export async function addClient(actor, client, list) {
   assertCan(actor, PERMISSIONS.ADD_CLIENTS);
-  const row = { id: uid(), featured: false, city: '', ...client };
+  const sortOrder = list.reduce((m, c) => Math.max(m, c.sortOrder ?? 0), -1) + 1;
+  const row = { id: newId('cl'), featured: false, city: '', project: '', ...client, sortOrder };
   if (mode === 'local') {
     const next = [...list, row];
     writeLocal({ clients: next });
     return next;
   }
-  const inserted = unwrap(await supabase.from('projects_clients').insert(row).select().single());
-  return [...list, inserted];
+  const inserted = unwrap(await supabase.from('projects_clients').insert(clientToRow(row)).select().single());
+  return [...list, clientFromRow(inserted)];
 }
 
 export async function updateClient(actor, client, list) {
   assertCan(actor, PERMISSIONS.MANAGE_CLIENTS);
   const next = list.map((c) => (c.id === client.id ? client : c));
   if (mode === 'local') writeLocal({ clients: next });
-  else unwrap(await supabase.from('projects_clients').update(client).eq('id', client.id));
+  else unwrap(await supabase.from('projects_clients').update(clientToRow(client)).eq('id', client.id));
   return next;
 }
 

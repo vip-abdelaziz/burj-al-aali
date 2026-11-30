@@ -1,8 +1,22 @@
 import { Mail, MapPin, Phone, Lock } from 'lucide-react';
 import Logo from '../brand/Logo';
-import { NAV_LINKS, COMPLIANCE } from '../../data/companyData';
+import { COMPLIANCE } from '../../data/companyData';
 import { useSite } from '../../context/SiteContext';
 import { telHref } from '../../lib/contact';
+
+const FOOTER_LINKS = [
+  { href: '#about', label: 'من نحن' },
+  { href: '#services', label: 'خدماتنا' },
+  { href: '#certs', label: 'الشهادات والتقارير' },
+  { href: '#inspection', label: 'طلب فحص مجاني' },
+  { href: '#maintenance', label: 'عقود الصيانة' },
+  { href: '#work', label: 'أعمالنا' },
+  { href: '#clients', label: 'عملاؤنا' },
+  { href: '#accred', label: 'الاعتمادات' },
+  { href: '#team', label: 'فريق القيادة' },
+  { href: '#quote', label: 'طلب عرض سعر' },
+  { href: '#contact', label: 'تواصل معنا' },
+];
 
 export default function Footer() {
   const { settings, texts, setAdminOpen } = useSite();
@@ -20,18 +34,15 @@ export default function Footer() {
         </div>
         <div>
           <h3 className="mb-4 font-extrabold text-white">روابط سريعة</h3>
-          <ul className="space-y-2.5">
-            {NAV_LINKS.map((l) => <li key={l.href}><a href={l.href} className="transition hover:text-brand-500">{l.label}</a></li>)}
-            <li><a href="#quote" className="transition hover:text-brand-500">طلب تسعيرة</a></li>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+            {FOOTER_LINKS.map((l) => <li key={l.href}><a href={l.href} className="transition hover:text-brand-500">{l.label}</a></li>)}
           </ul>
         </div>
         <div>
           <h3 className="mb-4 font-extrabold text-white">تواصل معنا</h3>
           <ul className="space-y-3 text-sm">
             <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />{settings.addressAr}</li>
-            {settings.phones.map((p) => (
-              <li key={p}><a href={telHref(p)} className="flex items-center gap-2 hover:text-white"><Phone className="h-4 w-4 text-brand-500" /><span dir="ltr">{p}</span></a></li>
-            ))}
+            <li><a href={telHref(settings.phones[0])} className="flex items-center gap-2 hover:text-white"><Phone className="h-4 w-4 text-brand-500" /><span dir="ltr">{settings.phones[0]}</span></a></li>
             <li><a href={`mailto:${settings.email}`} className="flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4 text-brand-500" />{settings.email}</a></li>
           </ul>
         </div>

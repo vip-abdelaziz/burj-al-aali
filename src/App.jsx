@@ -3,10 +3,20 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import FloatingWhatsApp from './components/layout/FloatingWhatsApp';
 import Hero from './components/sections/Hero';
+import StatsStrip from './components/sections/StatsStrip';
 import About from './components/sections/About';
 import Services from './components/sections/Services';
 import Sectors from './components/sections/Sectors';
+import Mep from './components/sections/Mep';
+import Certificates from './components/sections/Certificates';
+import Inspection from './components/sections/Inspection';
+import Maintenance from './components/sections/Maintenance';
+import Gallery from './components/sections/Gallery';
 import Clients from './components/sections/Clients';
+import WhyUs from './components/sections/WhyUs';
+import Accreditations from './components/sections/Accreditations';
+import Team from './components/sections/Team';
+import CtaBand from './components/sections/CtaBand';
 import QuoteForm from './components/sections/QuoteForm';
 import Contact from './components/sections/Contact';
 import AdminPortal from './components/admin/AdminPortal';
@@ -20,10 +30,20 @@ function Site() {
       {loadError && <p className="bg-amber-100 px-4 py-2 text-center text-sm text-amber-900">تعذر تحميل المحتوى المحدث، يتم عرض المحتوى الافتراضي.</p>}
       <main id="main">
         <Hero />
+        <StatsStrip />
         <About />
         <Services />
         <Sectors />
+        <Mep />
+        <Certificates />
+        <Inspection />
+        <Maintenance />
+        <Gallery />
         <Clients />
+        <WhyUs />
+        <Accreditations />
+        <Team />
+        <CtaBand />
         <QuoteForm />
         <Contact />
       </main>

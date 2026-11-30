@@ -25,7 +25,7 @@ export default function Services() {
     <section id="services" className="scroll-mt-20 bg-slate-50 py-20 dark:bg-navy-900 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader eyebrow="خدماتنا وأنظمتنا" title="منظومات حماية متكاملة من التصميم حتى الصيانة"
-          subtitle="نوفر حلولاً هندسية مطابقة للكود السعودي SBC ومعايير NFPA وUL، مع عروض أسعار مخصصة حسب طبيعة منشأتك ومساحتها." />
+          subtitle="نوفر حلولاً هندسية مطابقة للكود السعودي SBC ومعايير NFPA، مع عروض أسعار مخصصة حسب طبيعة منشأتك ومساحتها." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
             <article key={s.id} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl dark:border-slate-700 dark:bg-navy-800">
@@ -41,7 +41,7 @@ export default function Services() {
               {priceVisible(settings, s) && <div className="mt-3"><PriceTag service={s} /></div>}
               <div className="mt-6 flex gap-2">
                 <button onClick={() => quote(s.id)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-700">
-                  <FileText className="h-4 w-4" /> طلب تسعيرة
+                  <FileText className="h-4 w-4" /> طلب عرض سعر
                 </button>
                 <button onClick={() => setActive(s)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-navy-900 transition hover:border-navy-900 dark:border-slate-600 dark:text-white dark:hover:border-white">
                   التفاصيل <ChevronLeft className="h-4 w-4" />
@@ -71,7 +71,7 @@ export default function Services() {
             {priceVisible(settings, active) && <div className="mt-5"><PriceTag service={active} /></div>}
             <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">جميع الأعمال مطابقة لاشتراطات الدفاع المدني والكود السعودي SBC ومعايير NFPA.</p>
             <button onClick={() => quote(active.id)} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3.5 font-bold text-white hover:bg-brand-700">
-              <FileText className="h-5 w-5" /> طلب تسعيرة لهذه الخدمة
+              <FileText className="h-5 w-5" /> طلب عرض سعر لهذه الخدمة
             </button>
           </div>
         )}
