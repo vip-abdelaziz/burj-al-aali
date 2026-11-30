@@ -22,7 +22,6 @@ export const DEFAULT_SETTINGS = {
   whatsapp: '966561637871',
   addressAr: 'المملكة العربية السعودية - جدة - حي العزيزية - شارع غرناطة - مركز السيدير',
   addressEn: 'KSA - Jeddah - Al Aziziyah District - Granada Street - Solidere Center',
-  mapQuery: 'Granada Street, Al Aziziyah, Jeddah, Saudi Arabia',
   mapsUrl: 'https://maps.app.goo.gl/3PRZDQ3pSYM5DCTTA',
   showPrices: false,
 };

@@ -30,7 +30,6 @@ export default function SettingsTab() {
         <TextInput className="md:col-span-2" label="العنوان (عربي)" value={d.addressAr} onChange={set('addressAr')} />
         <TextInput className="md:col-span-2" label="العنوان (إنجليزي)" dir="ltr" value={d.addressEn} onChange={set('addressEn')} />
         <TextInput className="md:col-span-2" label="رابط موقعنا على خرائط جوجل" dir="ltr" value={d.mapsUrl || ''} onChange={set('mapsUrl')} />
-        <TextInput className="md:col-span-2" label="عنوان الخريطة المضمّنة (Google Maps)" dir="ltr" value={d.mapQuery} onChange={set('mapQuery')} />
         <div className="md:col-span-2 rounded-xl bg-slate-50 p-4 dark:bg-navy-900">
           <Toggle label="تفعيل عرض الأسعار الاسترشادية على الموقع (للخدمات المفعّل لها السعر)" checked={Boolean(d.showPrices)} onChange={(v) => setD({ ...d, showPrices: v })} />
         </div>
