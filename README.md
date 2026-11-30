@@ -3,7 +3,7 @@
 Corporate B2B website for **burjalaali.com**: React 18 + Vite + Tailwind CSS + lucide-react, with a built-in role-based admin dashboard and an optional Supabase backend.
 
 - Arabic-first (`dir="rtl"`, Cairo font), light mode by default + dark mode toggle
-- Sections: Hero (photo background, real logo) · Stats strip · About · Services (specs modal + «طلب عرض سعر») · Sectors · MEP · Certificates & reports (priced) · Free inspection request form · AMC maintenance plans · Works gallery · 71 clients (profile order, search + filter) · Why us · Accreditations · Leadership team · CTA band · RFQ form (WhatsApp / email) · Contact + Google Maps · Footer
+- Sections: Hero (photo background, real logo) · Stats strip · About · Services (specs modal + «طلب عرض سعر») · Sectors · Certificates & reports (priced) · Free inspection request form · AMC maintenance plans · Works gallery · 71 clients (profile order, search + filter) · Why us · Accreditations · Leadership team · CTA band · RFQ form (WhatsApp / email) · Contact + Google Maps · Footer
 - One phone / WhatsApp number everywhere: +966 56 163 7871
 - Floating WhatsApp button, SEO meta, canonical, `Organization`/`LocalBusiness` JSON-LD, `robots.txt`, `sitemap.xml`
 - Admin dashboard (footer → «دخول الإدارة») with two roles enforced in the UI, in the service layer **and** in Supabase RLS
@@ -60,8 +60,8 @@ src/
 | Edit / delete / feature existing clients | ✅ | — |
 | Contact details, WhatsApp, address, global price display | ✅ | — |
 | Add / remove admins, change roles | ✅ | — |
-| Certificates, AMC plans, MEP: edit texts and prices | ✅ | ✅ |
-| Certificates, AMC plans, MEP: add / delete / reorder, show/hide price, featured plan | ✅ | — |
+| Certificates, AMC plans: edit texts and prices | ✅ | ✅ |
+| Certificates, AMC plans: add / delete / reorder, show/hide price, featured plan | ✅ | — |
 | Team, gallery, accreditations: edit names, bios, captions, texts | ✅ | ✅ |
 | Team, gallery, accreditations: add / delete / reorder, upload or change photos | ✅ | — |
 
@@ -86,7 +86,7 @@ RFQ submissions are also stored in `quote_requests` when Supabase is connected (
 
 ### Updating an existing Supabase database
 
-`supabase/schema.sql` is idempotent: running it again on a database created with the first version adds the new tables (certificates, maintenance_plans, mep_groups, team_members, gallery_items, accreditations), the `site-images` storage bucket and their policies, without touching existing rows. Then run `supabase/seed.sql`; rows that already exist are kept.
+`supabase/schema.sql` is idempotent: running it again on a database created with the first version adds the new tables (certificates, maintenance_plans, team_members, gallery_items, accreditations), the `site-images` storage bucket and their policies, without touching existing rows. Then run `supabase/seed.sql`; rows that already exist are kept.
 
 ## Open decisions for the owner
 

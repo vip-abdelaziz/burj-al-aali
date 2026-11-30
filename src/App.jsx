@@ -7,7 +7,6 @@ import StatsStrip from './components/sections/StatsStrip';
 import About from './components/sections/About';
 import Services from './components/sections/Services';
 import Sectors from './components/sections/Sectors';
-import Mep from './components/sections/Mep';
 import Certificates from './components/sections/Certificates';
 import Inspection from './components/sections/Inspection';
 import Maintenance from './components/sections/Maintenance';
@@ -34,7 +33,6 @@ function Site() {
         <About />
         <Services />
         <Sectors />
-        <Mep />
         <Certificates />
         <Inspection />
         <Maintenance />

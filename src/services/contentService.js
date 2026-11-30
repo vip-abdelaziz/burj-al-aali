@@ -126,7 +126,7 @@ export async function saveSettings(actor, settings) {
 }
 
 /* --------------------------- editable collections -------------------------- */
-// Generic save for services, certificates, plans, MEP, team, gallery, accreditations.
+// Generic save for services, certificates, plans, team, gallery, accreditations.
 // Editors may only change whitelisted fields of existing items; adding, deleting and
 // reordering need the collection's manage permission. RLS mirrors this server-side.
 export async function saveCollection(actor, key, items, previous) {

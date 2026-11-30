@@ -10,7 +10,7 @@ const SiteContext = createContext(null);
 export function SiteProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [texts, setTexts] = useState(DEFAULT_TEXTS);
-  // Editable lists: services, certificates, plans, mep, team, gallery, accreditations.
+  // Editable lists: services, certificates, plans, team, gallery, accreditations.
   const [collections, setCollections] = useState(initialCollections);
   const [clients, setClients] = useState(DEFAULT_CLIENTS);
   const [loading, setLoading] = useState(true);

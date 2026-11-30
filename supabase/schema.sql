@@ -194,6 +194,9 @@ begin
 end $$;
 
 -- ---------- Tables ----------
+-- The MEP section was removed at the owner's request (2026-11-30).
+drop table if exists public.mep_groups;
+
 create table if not exists public.certificates (
   id          text primary key,
   tag         text,
@@ -215,14 +218,6 @@ create table if not exists public.maintenance_plans (
   points      jsonb not null default '[]'::jsonb,
   cta         text,
   featured    boolean not null default false,
-  sort_order  int not null default 0,
-  updated_at  timestamptz not null default now()
-);
-
-create table if not exists public.mep_groups (
-  id          text primary key,
-  title       text not null,
-  items       jsonb not null default '[]'::jsonb,
   sort_order  int not null default 0,
   updated_at  timestamptz not null default now()
 );
@@ -261,9 +256,6 @@ create trigger trg_editor_fields before update on public.certificates
 drop trigger if exists trg_editor_fields on public.maintenance_plans;
 create trigger trg_editor_fields before update on public.maintenance_plans
   for each row execute function public.enforce_editor_fields('tag', 'title', 'price', 'points', 'cta');
-drop trigger if exists trg_editor_fields on public.mep_groups;
-create trigger trg_editor_fields before update on public.mep_groups
-  for each row execute function public.enforce_editor_fields('title', 'items');
 drop trigger if exists trg_editor_fields on public.team_members;
 create trigger trg_editor_fields before update on public.team_members
   for each row execute function public.enforce_editor_fields('name', 'role', 'bio');
@@ -278,7 +270,7 @@ create trigger trg_editor_fields before update on public.accreditations
 do $$
 declare t text;
 begin
-  foreach t in array array['certificates', 'maintenance_plans', 'mep_groups', 'team_members', 'gallery_items', 'accreditations'] loop
+  foreach t in array array['certificates', 'maintenance_plans', 'team_members', 'gallery_items', 'accreditations'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "public read" on public.%I', t);
     execute format('create policy "public read" on public.%I for select using (true)', t);

@@ -45,7 +45,7 @@ export function SentPanel({ channel, href, email, onReset, title = 'تم تجه�
       </p>
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <a href={href} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-brand px-6 py-3 font-bold text-white">
-          {channel === 'email' ? 'لم يُفتح البريد؟ اضغط هنا' : 'لم تُفتح واتساب؟ اضغط هنا'}
+          {channel === 'email' ? 'لم يُفتح البريد؟ اضغط هنا' : 'اضغط هنا وافتح واتساب'}
         </a>
         <button type="button" onClick={onReset} className="rounded-xl bg-navy-900 px-6 py-3 font-bold text-white dark:bg-white dark:text-navy-900">طلب جديد</button>
       </div>

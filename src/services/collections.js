@@ -8,7 +8,7 @@
 import { PERMISSIONS as P } from '../lib/permissions.js';
 import {
   DEFAULT_SERVICES, DEFAULT_CERTIFICATES, DEFAULT_PLANS, DEFAULT_TEAM, DEFAULT_GALLERY,
-  DEFAULT_ACCREDITATIONS, DEFAULT_MEP,
+  DEFAULT_ACCREDITATIONS,
 } from '../data/companyData.js';
 
 export const COLLECTIONS = {
@@ -38,15 +38,6 @@ export const COLLECTIONS = {
     editorFields: ['tag', 'title', 'price', 'points', 'cta'],
     columns: { sortOrder: 'sort_order' },
     fields: ['id', 'tag', 'title', 'price', 'points', 'cta', 'featured', 'sortOrder'],
-  },
-  mep: {
-    table: 'mep_groups',
-    defaults: DEFAULT_MEP,
-    editPerm: P.EDIT_SERVICES,
-    managePerm: P.MANAGE_SERVICES,
-    editorFields: ['title', 'items'],
-    columns: { sortOrder: 'sort_order' },
-    fields: ['id', 'title', 'items', 'sortOrder'],
   },
   team: {
     table: 'team_members',

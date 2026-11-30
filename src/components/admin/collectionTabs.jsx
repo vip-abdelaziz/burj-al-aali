@@ -33,16 +33,6 @@ export const PlansTab = () => (
     ]} />
 );
 
-export const MepTab = () => (
-  <CollectionTab collectionKey="mep" title="أعمال MEP" lockedNote={EDITOR_NOTE_PRICED}
-    itemLabel={(g) => g.title}
-    newItem={() => ({ title: 'مجموعة جديدة', items: [] })}
-    fields={[
-      { key: 'title', label: 'عنوان المجموعة' },
-      { key: 'items', label: 'البنود', type: 'list' },
-    ]} />
-);
-
 export const TeamTab = () => (
   <CollectionTab collectionKey="team" title="فريق القيادة" lockedNote={EDITOR_NOTE_TEXT} imageFolder="team"
     itemLabel={(m) => `${m.name} — ${m.role}`}

@@ -2,7 +2,7 @@
 // the Admin Dashboard (and persisted to Supabase when configured).
 
 import {
-  HERO, STATS_STRIP, ABOUT_EXTRA, MEP_GROUPS, CERTIFICATES, INSPECTION, MAINTENANCE_PLANS, MAINTENANCE_NOTE,
+  HERO, STATS_STRIP, ABOUT_EXTRA, CERTIFICATES, INSPECTION, MAINTENANCE_PLANS, MAINTENANCE_NOTE,
   WORKS_GALLERY, TEAM, WHY_US, ACCREDITATIONS, ACCREDITATIONS_NOTE, CTA_BAND, ALL_CLIENTS, NAV_LINKS_V3,
 } from './extraContent.js';
 
@@ -230,7 +230,6 @@ export const DEFAULT_PLANS = MAINTENANCE_PLANS.map((p, i) => ({ id: `amc-${i + 1
 export const DEFAULT_TEAM = TEAM.map((t, i) => ({ id: `team-${i + 1}`, name: t.name, role: t.role, bio: t.bio, photoUrl: `/images/team/${t.photo}`, sortOrder: i }));
 export const DEFAULT_GALLERY = WORKS_GALLERY.map((g, i) => ({ id: `work-${i + 1}`, imageUrl: `/images/gallery/${g.file}`, caption: g.caption, sortOrder: i }));
 export const DEFAULT_ACCREDITATIONS = ACCREDITATIONS.map((a, i) => ({ id: `accred-${i + 1}`, ...a, sortOrder: i }));
-export const DEFAULT_MEP = MEP_GROUPS.map((g, i) => ({ id: `mep-${i + 1}`, ...g, sortOrder: i }));
 
 export const KSA_REGIONS = [
   'منطقة مكة المكرمة (جدة، مكة، الطائف)',

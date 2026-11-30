@@ -7,7 +7,7 @@ import { can } from '../../lib/permissions';
 import { asset } from '../../lib/asset';
 import { Card, TextInput, TextArea, Toggle, SaveButton, Status, useAction, LockedNote, ConfirmButton } from './ui';
 
-// One generic editor for every list section (certificates, plans, MEP, team, gallery,
+// One generic editor for every list section (certificates, plans, team, gallery,
 // accreditations). Field types: text | textarea | list (one line per item) | image | toggle.
 // Editors can change only the collection's `editorFields`; add / delete / reorder / other
 // fields need the manage permission — the same rules the service layer and RLS enforce.

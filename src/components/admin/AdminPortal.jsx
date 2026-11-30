@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, LogOut, Type, Layers, Briefcase, Settings, Users, Lock, ShieldCheck, Check, Minus, RotateCcw, FileBadge, Wrench, Plug, Images, UserSquare2, BadgeCheck } from 'lucide-react';
+import { X, LogOut, Type, Layers, Briefcase, Settings, Users, Lock, ShieldCheck, Check, Minus, RotateCcw, FileBadge, Wrench, Images, UserSquare2, BadgeCheck } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { can, PERMISSIONS, ROLES } from '../../lib/permissions';
 import { resetLocalData } from '../../services/contentService';
@@ -10,14 +10,13 @@ import ServicesTab from './ServicesTab';
 import ClientsTab from './ClientsTab';
 import SettingsTab from './SettingsTab';
 import AdminsTab from './AdminsTab';
-import { CertsTab, PlansTab, MepTab, TeamTab, GalleryTab, AccredTab } from './collectionTabs';
+import { CertsTab, PlansTab, TeamTab, GalleryTab, AccredTab } from './collectionTabs';
 
 const TABS = [
   { id: 'texts', label: 'النصوص', icon: Type, perm: PERMISSIONS.EDIT_TEXTS, Cmp: TextsTab },
   { id: 'services', label: 'الخدمات والأسعار', icon: Layers, perm: PERMISSIONS.EDIT_SERVICES, Cmp: ServicesTab },
   { id: 'certs', label: 'الشهادات والتقارير', icon: FileBadge, perm: PERMISSIONS.EDIT_SERVICES, Cmp: CertsTab },
   { id: 'plans', label: 'عقود الصيانة', icon: Wrench, perm: PERMISSIONS.EDIT_SERVICES, Cmp: PlansTab },
-  { id: 'mep', label: 'أعمال MEP', icon: Plug, perm: PERMISSIONS.EDIT_SERVICES, Cmp: MepTab },
   { id: 'gallery', label: 'أعمالنا (الصور)', icon: Images, perm: PERMISSIONS.EDIT_TEXTS, Cmp: GalleryTab },
   { id: 'clients', label: 'المشاريع والعملاء', icon: Briefcase, perm: PERMISSIONS.ADD_CLIENTS, Cmp: ClientsTab },
   { id: 'accred', label: 'الاعتمادات', icon: BadgeCheck, perm: PERMISSIONS.EDIT_TEXTS, Cmp: AccredTab },
