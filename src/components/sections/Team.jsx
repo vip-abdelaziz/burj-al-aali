@@ -12,7 +12,7 @@ export default function Team() {
         {collections.team.map((m) => (
           <article key={m.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-center shadow-sm dark:border-slate-700 dark:bg-navy-900">
             <div className="aspect-square w-full shrink-0 overflow-hidden bg-slate-100 dark:bg-navy-800">
-              {m.photoUrl && <img src={asset(m.photoUrl)} alt={m.name} loading="lazy" decoding="async" className="h-full w-full object-cover object-[center_top]" />}
+              {m.photoUrl && <img src={asset(m.photoUrl)} alt={m.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />}
             </div>
             <div className="flex flex-1 flex-col p-3 sm:p-5">
               <h3 className="text-base font-extrabold text-navy-900 dark:text-white sm:text-lg">{m.name}</h3>

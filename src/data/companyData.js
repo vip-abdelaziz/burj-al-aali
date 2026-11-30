@@ -169,6 +169,22 @@ export const DEFAULT_SERVICES = [
     referencePrice: '',
     showPrice: false,
   },
+  {
+    id: 'drawings',
+    icon: 'DraftingCompass',
+    title: 'تصميم المخططات الهندسية للأمن والسلامة',
+    titleEn: 'Shop Drawings & As-Built',
+    summary: 'إعداد مخططات التنفيذ \u2066(Shop\u00a0Drawings)\u2069 والمخططات النهائية \u2066(As\u2011Built)\u2069، والتقارير الهندسية والحسابات الهيدروليكية معتمدة من مكتب الإستشارات الهندسية.',
+    specs: [
+      'إعداد مخططات التنفيذ \u2066(Shop\u00a0Drawings)\u2069',
+      'إعداد المخططات النهائية \u2066(As\u2011Built)\u2069',
+      'التقارير الهندسية',
+      'الحسابات الهيدروليكية',
+      'معتمدة من مكتب الإستشارات الهندسية',
+    ],
+    referencePrice: '',
+    showPrice: false,
+  },
 ];
 
 export const SECTORS = [

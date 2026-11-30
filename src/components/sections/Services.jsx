@@ -26,7 +26,7 @@ export default function Services() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader eyebrow="خدماتنا وأنظمتنا" title="منظومات حماية متكاملة من التصميم حتى الصيانة"
           subtitle="نوفر حلولاً هندسية مطابقة للكود السعودي SBC ومعايير NFPA، مع عروض أسعار مخصصة حسب طبيعة منشأتك ومساحتها." />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s, i) => (
             <article key={s.id} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl dark:border-slate-700 dark:bg-navy-800">
               <div className="flex items-start justify-between">
@@ -40,10 +40,10 @@ export default function Services() {
               <p className="mt-3 flex-1 leading-7 text-slate-600 dark:text-slate-300">{s.summary}</p>
               {priceVisible(settings, s) && <div className="mt-3"><PriceTag service={s} /></div>}
               <div className="mt-6 flex gap-2">
-                <button onClick={() => quote(s.id)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-700">
+                <button onClick={() => quote(s.id)} className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white transition hover:bg-brand-700">
                   <FileText className="h-4 w-4" /> طلب عرض سعر
                 </button>
-                <button onClick={() => setActive(s)} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-navy-900 transition hover:border-navy-900 dark:border-slate-600 dark:text-white dark:hover:border-white">
+                <button onClick={() => setActive(s)} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 px-3 py-3 text-sm font-bold text-navy-900 transition hover:border-navy-900 dark:border-slate-600 dark:text-white dark:hover:border-white">
                   التفاصيل <ChevronLeft className="h-4 w-4" />
                 </button>
               </div>
