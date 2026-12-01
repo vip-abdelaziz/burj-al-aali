@@ -3,13 +3,15 @@ import { Mail, Gift, Info } from 'lucide-react';
 import Section from '../ui/Section';
 import SectionHeader from '../ui/SectionHeader';
 import WhatsAppIcon from '../brand/WhatsAppIcon';
-import { Field, FieldError, CheckChip, SentPanel, inputCls, isSaudiMobile, EMAIL, openChannel } from '../ui/formParts';
+import { Field, FieldError, CheckChip, SentPanel, inputCls, isSaudiMobile, EMAIL, openChannel, focusFirstError } from '../ui/formParts';
 import { INSPECTION } from '../../data/companyData';
 import { useSite } from '../../context/SiteContext';
 import { waHref } from '../../lib/contact';
 import { logQuoteRequest } from '../../services/contentService';
 
 const EMPTY = { name: '', phone: '', email: '', facility: '', date: '', period: '', city: '', district: '', mapLink: '', notes: '' };
+// Error key → field, in the order the fields appear in the form.
+const FIELD_ORDER = [['name', 'i-name'], ['phone', 'i-phone'], ['email', 'i-email'], ['facility', 'i-facility'], ['city', 'i-city'], ['mapLink', 'i-map'], ['systems', '#inspection-form fieldset input[type=checkbox]']];
 
 function validate(f, systems) {
   const e = {};
@@ -63,7 +65,7 @@ export default function Inspection() {
     const e = validate(form, systems);
     setErrors(e);
     if (Object.keys(e).length) {
-      document.getElementById('inspection-form')?.querySelector('[aria-invalid="true"]')?.focus();
+      focusFirstError(e, FIELD_ORDER);
       return;
     }
     const msg = message();

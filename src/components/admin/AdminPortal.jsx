@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import useFocusTrap from '../../lib/useFocusTrap';
 import { X, LogOut, Type, Layers, Briefcase, Settings, Users, Lock, ShieldCheck, Check, Minus, RotateCcw, FileBadge, Wrench, Images, UserSquare2, BadgeCheck } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { can, PERMISSIONS, ROLES } from '../../lib/permissions';
@@ -91,6 +92,8 @@ function Dashboard() {
 
 export default function AdminPortal() {
   const { adminOpen, setAdminOpen, user } = useSite();
+  const panelRef = useRef(null);
+  useFocusTrap(panelRef, adminOpen);
 
   useEffect(() => {
     if (!adminOpen) return undefined;
@@ -111,7 +114,7 @@ export default function AdminPortal() {
 
   if (!adminOpen) return null;
   return (
-    <div className="fixed inset-0 z-[70] overflow-y-auto bg-slate-100 dark:bg-navy-900" role="dialog" aria-modal="true" aria-label="لوحة تحكم الإدارة">
+    <div ref={panelRef} className="fixed inset-0 z-[70] overflow-y-auto bg-slate-100 dark:bg-navy-900" role="dialog" aria-modal="true" aria-label="لوحة تحكم الإدارة">
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-navy-800 sm:px-6">
         <h2 className="font-extrabold text-navy-900 dark:text-white">لوحة التحكم <span className="text-sm font-semibold text-slate-500">— برج الأعالي</span></h2>
         <button type="button" onClick={() => setAdminOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-900" aria-label="إغلاق لوحة التحكم"><X className="h-5 w-5" /></button>

@@ -53,6 +53,17 @@ export function SentPanel({ channel, href, email, onReset, title = 'تم تجه�
   );
 }
 
+// Moves keyboard focus to the first field with an error. Works from the same click that
+// found the errors: it uses the fresh validation result, not the (not yet re-rendered) DOM.
+// `fields` lists [errorKey, elementId | selector] in on-screen order.
+export function focusFirstError(errors, fields) {
+  const hit = fields.find(([key]) => errors[key]);
+  if (!hit) return;
+  const [, target] = hit;
+  const el = target.startsWith('#') || target.includes(' ') ? document.querySelector(target) : document.getElementById(target);
+  el?.focus();
+}
+
 // Opens WhatsApp (new tab) or the mail app and returns the link used.
 export function openChannel(channel, { whatsapp, email, subject, message, waHref }) {
   const href = channel === 'email'

@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { Send, Mail } from 'lucide-react';
 import SectionHeader from '../ui/SectionHeader';
 import WhatsAppIcon from '../brand/WhatsAppIcon';
-import { Field, FieldError, CheckChip, SentPanel, inputCls, isSaudiMobile, EMAIL, openChannel } from '../ui/formParts';
+import { Field, FieldError, CheckChip, SentPanel, inputCls, isSaudiMobile, EMAIL, openChannel, focusFirstError } from '../ui/formParts';
 import { SECTORS, KSA_REGIONS, FACILITY_SIZES } from '../../data/companyData';
 import { useSite } from '../../context/SiteContext';
 import { waHref } from '../../lib/contact';
 import { logQuoteRequest } from '../../services/contentService';
 
 const EMPTY = { name: '', company: '', phone: '', email: '', sector: '', region: '', city: '', size: '', notes: '' };
+// Error key → field, in the order the fields appear in the form.
+const FIELD_ORDER = [['name', 'q-name'], ['phone', 'q-phone'], ['email', 'q-email'], ['sector', 'q-sector'], ['size', 'q-size'], ['region', 'q-region'], ['services', '#quote-form fieldset input[type=checkbox]']];
 
 function validate(f, selected) {
   const e = {};
@@ -72,7 +74,7 @@ export default function QuoteForm() {
     const e = validate(form, selectedServices);
     setErrors(e);
     if (Object.keys(e).length) {
-      document.getElementById('quote-form')?.querySelector('[aria-invalid="true"]')?.focus();
+      focusFirstError(e, FIELD_ORDER);
       return;
     }
     const message = buildMessage();

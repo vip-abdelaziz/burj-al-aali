@@ -1,0 +1,4 @@
+[
+  { "id": "a1", "name": "المدير العام", "email": "super@burjalaali.com", "password": "Super@2025", "role": "super_admin" },
+  { "id": "a2", "name": "محرر المحتوى", "email": "editor@burjalaali.com", "password": "Editor@2025", "role": "editor" }
+]

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { SiteProvider, useSite } from './context/SiteContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -18,10 +19,12 @@ import Team from './components/sections/Team';
 import CtaBand from './components/sections/CtaBand';
 import QuoteForm from './components/sections/QuoteForm';
 import Contact from './components/sections/Contact';
-import AdminPortal from './components/admin/AdminPortal';
+
+// The dashboard is loaded only when «دخول الإدارة» is clicked, so visitors don't download it.
+const AdminPortal = lazy(() => import('./components/admin/AdminPortal'));
 
 function Site() {
-  const { loadError } = useSite();
+  const { loadError, adminOpen } = useSite();
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">تخطي إلى المحتوى</a>
@@ -47,7 +50,11 @@ function Site() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-      <AdminPortal />
+      {adminOpen && (
+        <Suspense fallback={null}>
+          <AdminPortal />
+        </Suspense>
+      )}
     </>
   );
 }

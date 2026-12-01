@@ -98,7 +98,7 @@ RFQ submissions are also stored in `quote_requests` when Supabase is connected (
 3. **Certificate prices** (150 / from 350 / 400 SAR) come from the v3 prototype and still need the business's final confirmation. Edit them in Admin → الشهادات والتقارير.
 4. **Gallery photos** are real work photos from the company profile; replace them with higher-resolution ones from Admin → أعمالنا whenever available.
 5. **"UL" mentions**: removed from the services subtitle as requested. It still appears in the compliance chips (`COMPLIANCE` in `companyData.js`), the kitchen-suppression service ("UL 300") and the why-us item "تقنيات حديثة" ("UL / FM"). Remove them too only if the owner confirms.
-6. **Address spelling**: the site shows «مركز السيدير» (from the original brief); the owner's v3 file says «مركز سوليدير». Confirm which spelling is correct (Admin → الإعدادات العامة).
+6. **Address spelling**: confirmed by the owner as «مركز سوليدير» (Solidere Center) and used everywhere.
 7. A bilingual Arabic/English toggle was not requested and is not included.
 
 ## Single-file preview

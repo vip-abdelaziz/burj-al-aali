@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS = {
   // Owner decision (2026-11-30): one number only, used for calls and WhatsApp.
   phones: ['+966 56 163 7871'],
   whatsapp: '966561637871',
-  addressAr: 'المملكة العربية السعودية - جدة - حي العزيزية - شارع غرناطة - مركز السيدير',
+  addressAr: 'المملكة العربية السعودية - جدة - حي العزيزية - شارع غرناطة - مركز سوليدير',
   addressEn: 'KSA - Jeddah - Al Aziziyah District - Granada Street - Solidere Center',
   mapsUrl: 'https://maps.app.goo.gl/3PRZDQ3pSYM5DCTTA',
   showPrices: false,
@@ -266,9 +266,9 @@ export const FACILITY_SIZES = ['أقل من 500 م²', '500 - 2,000 م²', '2,00
 
 export const NAV_LINKS = NAV_LINKS_V3;
 
-// Demo accounts for local mode only (no Supabase). In production, accounts live in
-// Supabase Auth + the `admin_profiles` table and these are never used.
-export const DEMO_ADMINS = [
-  { id: 'a1', name: 'المدير العام', email: 'super@burjalaali.com', password: 'Super@2025', role: 'super_admin' },
-  { id: 'a2', name: 'محرر المحتوى', email: 'editor@burjalaali.com', password: 'Editor@2025', role: 'editor' },
-];
+// Demo accounts for demo mode only (no Supabase keys). They live in demoAdmins.json and
+// vite.config.js injects them as __DEMO_ADMINS__ only when the build has no Supabase keys,
+// so the published (Supabase) build never contains them. In production, accounts live in
+// Supabase Auth + the `admin_profiles` table.
+/* global __DEMO_ADMINS__ */
+export const DEMO_ADMINS = typeof __DEMO_ADMINS__ !== 'undefined' ? __DEMO_ADMINS__ : [];

@@ -297,9 +297,12 @@ function guardLastSuper(list, target, newRole) {
 export async function logQuoteRequest(payload) {
   if (mode !== 'supabase') return;
   try {
-    await supabase.from('quote_requests').insert(payload);
-  } catch {
-    /* non-blocking */
+    // supabase-js reports failures in `error` instead of throwing.
+    const { error } = await supabase.from('quote_requests').insert(payload);
+    if (error) console.error('[quote_requests] حفظ الطلب في Supabase فشل:', error.message, error);
+  } catch (e) {
+    // Network failure: still non-blocking for the visitor (WhatsApp / email already opened).
+    console.error('[quote_requests] تعذر الاتصال بـ Supabase:', e);
   }
 }
 
