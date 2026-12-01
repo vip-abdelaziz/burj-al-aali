@@ -28,7 +28,9 @@ Demo accounts only exist in demo mode; once Supabase is configured, login uses S
 
 ```
 index.html                     SEO meta, canonical, JSON-LD, fonts
-vercel.json                    SPA rewrite
+netlify.toml                   Netlify build settings, SPA fallback, asset caching
+public/_redirects              301s for old pages + SPA fallback (Netlify)
+public/_headers                noindex header for /admin (Netlify)
 .env.example                   VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
 supabase/schema.sql            Tables + RLS + role helpers + first super admin
 supabase/seed.sql              Default content (generated: node scripts/generate-seed.mjs)
@@ -67,19 +69,20 @@ src/
 
 The same rules are enforced in three places: the dashboard UI, `src/services/contentService.js` (`assertCan`), and Supabase (RLS policies + `enforce_editor_fields` triggers in `supabase/schema.sql`).
 
-## Deploy: GitHub → Vercel (about 2 minutes)
+## Deploy: GitHub → Netlify
 
-1. Push this repository to GitHub.
-2. In Vercel: **Add New → Project → Import** the repo. The Vite preset is detected (`npm run build`, output `dist`).
-3. Optional: add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Environment Variables**.
-4. Deploy, then add the domains `burjalaali.com` and `www.burjalaali.com` under **Settings → Domains** and redirect `www` to the apex domain.
+The live site (https://burjalaali.com) is hosted on Netlify and deploys automatically from the `main` branch.
+
+1. In Netlify: **Add new project → Import an existing project** and pick this repository. Build settings come from `netlify.toml` (`npm run build`, publish `dist`).
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Project configuration → Environment variables**.
+3. Add the domains `burjalaali.com` and `www.burjalaali.com` under **Domain management**.
 
 ## Connect Supabase
 
 1. Create a Supabase project.
 2. In the **SQL Editor**, run `supabase/schema.sql`, then `supabase/seed.sql`.
 3. **Authentication → Users → Add user** with `info@burjalaali.com` (the schema registers that email as the first super admin; change it in the SQL if needed).
-4. Copy the project URL and anon key into `.env` (local) and into Vercel's environment variables.
+4. Copy the project URL and anon key into `.env` (local) and into Netlify's environment variables.
 5. To add more admins, the super admin adds their email and role in the dashboard (**إدارة المسؤولين**), then invites the same email from **Authentication → Users → Invite**.
 
 RFQ submissions are also stored in `quote_requests` when Supabase is connected (readable by admins only).

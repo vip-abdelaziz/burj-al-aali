@@ -6,7 +6,7 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app: serve index.html for any unknown path (same as vercel.json).
+# Single-page app: serve index.html for any unknown path (also in public/_redirects).
 [[redirects]]
   from = "/*"
   to = "/index.html"
