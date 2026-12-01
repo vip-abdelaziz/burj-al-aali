@@ -1,0 +1,11 @@
+# Netlify redirects. Rules are read top to bottom; the first match wins.
+
+# Old site pages → home page (permanent)
+/certificates   /   301
+/projects       /   301
+/inspection     /   301
+/maintenance    /   301
+/about          /   301
+
+# Single-page app fallback (keep last): serve index.html for any other path
+/*              /index.html   200

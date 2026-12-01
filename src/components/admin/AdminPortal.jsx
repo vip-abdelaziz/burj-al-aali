@@ -98,7 +98,15 @@ export default function AdminPortal() {
     document.body.style.overflow = 'hidden';
     const onKey = (e) => e.key === 'Escape' && setAdminOpen(false);
     document.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey); };
+    // Keep the dashboard out of search engines while it is open.
+    const robots = document.querySelector('meta[name="robots"]');
+    const prevRobots = robots?.getAttribute('content');
+    robots?.setAttribute('content', 'noindex, nofollow');
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener('keydown', onKey);
+      if (robots && prevRobots) robots.setAttribute('content', prevRobots);
+    };
   }, [adminOpen, setAdminOpen]);
 
   if (!adminOpen) return null;
