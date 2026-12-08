@@ -8,7 +8,8 @@
     "render": "node render.mjs",
     "stills": "node render.mjs --stills=0.5,2.8,6.5,9.5,12.5,17.8,22,24.8,31,37.2,40,42.5,44.9",
     "preview": "npx --yes http-server -p 8080 -c-1 .",
-    "audio": "python3 audio/make_audio.py && ffmpeg -y -i out/burj-al-aali-ad.mp4 -i out/audio.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:a aac -b:a 192k -shortest -movflags +faststart out/burj-al-aali-ad-sound.mp4"
+    "audio": "python3 audio/make_audio.py && ffmpeg -y -i out/burj-al-aali-ad.mp4 -i out/audio.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:a aac -b:a 192k -shortest -movflags +faststart out/burj-al-aali-ad-voiceover.mp4 && ffmpeg -y -i out/burj-al-aali-ad.mp4 -i out/audio-sfx.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:a aac -b:a 192k -shortest -movflags +faststart out/burj-al-aali-ad-sound.mp4",
+    "voiceover": "python3 audio/voiceover.py"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

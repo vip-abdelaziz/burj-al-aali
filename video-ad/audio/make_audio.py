@@ -5,7 +5,9 @@
 تشغيل:  python3 audio/make_audio.py   → out/audio.wav
 بعدها:  npm run audio  (بيولّد الصوت ويدمجه مع الفيديو في out/burj-al-aali-ad-sound.mp4)
 """
+import json
 import os
+import subprocess
 import wave
 
 import numpy as np
@@ -349,24 +351,58 @@ irl, irr = filt(irl, 'lowpass', 5000) * 0.05, filt(irr, 'lowpass', 5000) * 0.05
 L += ss.fftconvolve(SEND[0], irl)[:N]
 R += ss.fftconvolve(SEND[1], irr)[:N]
 
-# تنعيم البداية والنهاية
-fade = np.ones(N)
-fade[: int(0.02 * SR)] = np.linspace(0, 1, int(0.02 * SR))
-fe = int(0.8 * SR)
-fade[-fe:] = np.linspace(1, 0, fe) ** 1.5
-L *= fade
-R *= fade
 
-# حماية من التشبع (soft clip) قبل الـ loudnorm في ffmpeg
-peak = max(np.abs(L).max(), np.abs(R).max())
-L, R = L / peak * 0.9, R / peak * 0.9
-L, R = np.tanh(L * 1.2) / np.tanh(1.2), np.tanh(R * 1.2) / np.tanh(1.2)
+
+def write_wav(path, l, r):
+    data = (np.stack([l, r], axis=1) * 32000).astype('<i2')
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(data.tobytes())
+    print('wrote', path)
+
+
+def master(l, r):
+    fade = np.ones(N)
+    fade[: int(0.02 * SR)] = np.linspace(0, 1, int(0.02 * SR))
+    fe = int(0.3 * SR)
+    fade[-fe:] = np.linspace(1, 0, fe)
+    l, r = l * fade, r * fade
+    # حماية من التشبع (soft clip) قبل الـ loudnorm في ffmpeg
+    peak = max(np.abs(l).max(), np.abs(r).max())
+    l, r = l / peak * 0.9, r / peak * 0.9
+    return np.tanh(l * 1.2) / np.tanh(1.2), np.tanh(r * 1.2) / np.tanh(1.2)
+
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-data = (np.stack([L, R], axis=1) * 32000).astype('<i2')
-with wave.open(OUT, 'wb') as w:
-    w.setnchannels(2)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes(data.tobytes())
-print('wrote', OUT)
+bed_peak = max(np.abs(L).max(), np.abs(R).max())
+L, R = L / bed_peak, R / bed_peak
+
+# 1) نسخة مؤثرات + موسيقى بس (من غير فويس أوفر)
+write_wav(OUT.replace('audio.wav', 'audio-sfx.wav'), *master(L.copy(), R.copy()))
+
+# 2) نسخة بالفويس أوفر: الملفات من audio/vo (بيولّدها voiceover.py)
+VO_JSON = os.path.join(ROOT, 'audio', 'vo', 'lines.json')
+VO = np.zeros(N)
+for line in json.load(open(VO_JSON, encoding='utf-8')):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(ROOT, 'audio', 'vo', line['id'] + '.mp3'),
+                          '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, '<i2') / 32768
+    i = int(line['start'] * SR)
+    n = min(len(x), N - i)
+    VO[i:i + n] += x[:n]
+VO = filt(VO, 'highpass', 90)
+# لمسة حضور خفيفة للصوت
+VO = VO + filt(VO, 'bandpass', [2500, 5000]) * 0.25
+VO = VO / (np.abs(VO).max() + 1e-9)
+
+# ducking: الموسيقى والمؤثرات بتوطى تحت الكلام
+e = filt(np.abs(VO), 'lowpass', 6, 1)
+e = np.clip(e / (np.percentile(e[e > 1e-4], 60) + 1e-9), 0, 1)
+e = filt(e, 'lowpass', 3, 1)
+duck = 1 - 0.62 * np.clip(e, 0, 1)
+VO_GAIN, BED_GAIN = 1.0, 0.6
+LV = L * duck * BED_GAIN + VO * VO_GAIN
+RV = R * duck * BED_GAIN + VO * VO_GAIN
+write_wav(OUT, *master(LV, RV))
