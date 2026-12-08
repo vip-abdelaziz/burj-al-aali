@@ -1,0 +1,15 @@
+{
+  "name": "burj-al-aali-video-ad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "إعلان موشن جرافيك 1080×1920 لمؤسسة برج الأعالي للأمن والسلامة (HTML + CSS + Canvas → MP4)",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills=0.5,2.8,6.5,9.5,12.5,17.8,22,24.8,31,37.2,40,42.5,44.9",
+    "preview": "npx --yes http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

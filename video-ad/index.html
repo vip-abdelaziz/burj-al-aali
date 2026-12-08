@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>إعلان برج الأعالي للأمن والسلامة</title>
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+<div id="stage">
+  <!-- الخلفيات -->
+  <div class="bg" id="bg1"></div>
+  <div class="bg" id="bg2"></div>
+  <div class="bg" id="bg3"></div>
+  <div class="bg" id="bg4"></div>
+  <div class="bg" id="bg5"></div>
+  <div class="bg" id="ignite"></div>
+
+  <canvas id="back" width="1080" height="1920"></canvas>
+
+  <svg id="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="biteClip"><rect id="biteRect" x="-260" y="-120" width="400" height="240" /></clipPath>
+      <linearGradient id="chiliGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF3B30" /><stop offset="1" stop-color="#A80D12" />
+      </linearGradient>
+      <radialGradient id="earthGrad" cx="0.35" cy="0.35" r="0.75">
+        <stop offset="0" stop-color="#5BB6FF" /><stop offset="1" stop-color="#0B3D91" />
+      </radialGradient>
+    </defs>
+
+    <!-- المشهد 1: الشخصية والفلفل -->
+    <g id="s1">
+      <path id="arm" d="" stroke="#13254F" stroke-width="96" stroke-linecap="round" fill="none" />
+      <path d="M290 1920 L320 1430 Q540 1290 760 1430 L790 1920 Z" fill="#13254F" />
+      <path d="M470 1330 L540 1420 L610 1330" fill="none" stroke="#C8102E" stroke-width="22" stroke-linejoin="round" />
+      <rect x="492" y="1220" width="96" height="110" rx="20" class="skin" />
+      <g id="headG">
+        <circle cx="338" cy="1060" r="40" class="skin" />
+        <circle cx="742" cy="1060" r="40" class="skin" />
+        <circle id="head" cx="540" cy="1050" r="205" class="skin" />
+        <path d="M345 1000 Q350 820 540 815 Q730 820 735 1000 Q690 900 540 905 Q400 905 345 1000 Z" fill="#1B1B24" />
+        <ellipse cx="445" cy="1105" rx="38" ry="20" fill="#FF7A7A" opacity="0.45" />
+        <ellipse cx="635" cy="1105" rx="38" ry="20" fill="#FF7A7A" opacity="0.45" />
+        <path id="browL" d="M425 950 Q465 930 505 950" stroke="#1B1B24" stroke-width="14" stroke-linecap="round" fill="none" />
+        <path id="browR" d="M575 950 Q615 930 655 950" stroke="#1B1B24" stroke-width="14" stroke-linecap="round" fill="none" />
+        <g id="eyeL"><ellipse cx="465" cy="1010" rx="36" ry="42" fill="#fff" /><circle class="pupil" cx="470" cy="1015" r="17" fill="#15151C" /></g>
+        <g id="eyeR"><ellipse cx="615" cy="1010" rx="36" ry="42" fill="#fff" /><circle class="pupil" cx="610" cy="1015" r="17" fill="#15151C" /></g>
+        <path id="mouthClosed" d="M490 1140 Q540 1175 590 1140" stroke="#5A1A1A" stroke-width="12" stroke-linecap="round" fill="none" />
+        <g id="mouthOpen">
+          <ellipse id="mouthHole" cx="540" cy="1150" rx="58" ry="40" fill="#4A0E12" />
+          <ellipse id="tongue" cx="540" cy="1172" rx="34" ry="16" fill="#FF5A6A" />
+        </g>
+        <g id="sweat" fill="#7FD3FF">
+          <path class="drop" d="M380 930 q-14 26 0 34 q14 -8 0 -34 z" />
+          <path class="drop" d="M700 940 q-14 26 0 34 q14 -8 0 -34 z" />
+          <path class="drop" d="M560 860 q-12 22 0 30 q12 -8 0 -30 z" />
+        </g>
+      </g>
+      <g id="chili">
+        <g clip-path="url(#biteClip)">
+          <path d="M0 -26 C-70 -40 -150 -12 -195 34 C-135 18 -60 32 0 26 Z" fill="url(#chiliGrad)" />
+          <path d="M-20 -14 C-70 -22 -120 -8 -150 14" stroke="#FF8A80" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.7" />
+        </g>
+        <ellipse cx="6" cy="0" rx="16" ry="28" fill="#2E9E3E" />
+        <path d="M10 -8 C30 -22 36 -40 52 -46" stroke="#2E9E3E" stroke-width="13" stroke-linecap="round" fill="none" />
+        <circle cx="30" cy="14" r="50" class="skin" />
+      </g>
+    </g>
+
+    <!-- المشهد 2: الأرض وأشعة الشمس -->
+    <g id="s2">
+      <g id="beams" stroke="#FFC15A" stroke-width="10" stroke-linecap="round" stroke-dasharray="30 40" fill="none">
+        <line x1="470" y1="1130" x2="500" y2="1490" />
+        <line x1="540" y1="1140" x2="540" y2="1480" />
+        <line x1="610" y1="1130" x2="580" y2="1490" />
+      </g>
+      <g id="earth">
+        <circle cx="540" cy="1600" r="120" fill="url(#earthGrad)" />
+        <path d="M470 1530 q40 -20 60 10 q20 40 -20 50 q-40 10 -50 -20 z M580 1600 q40 -10 55 20 q5 40 -40 45 q-30 -20 -15 -65 z M450 1640 q30 0 30 30 q-25 15 -40 -10 z" fill="#3FB46B" />
+        <circle cx="540" cy="1600" r="120" fill="none" stroke="#9AD7FF" stroke-width="6" opacity="0.6" />
+      </g>
+    </g>
+
+    <!-- المشهد 3: مثلث الحريق + ساعة الإيقاف -->
+    <g id="s3">
+      <g fill="none" stroke-width="16" stroke-linecap="round">
+        <line id="sideR" x1="540" y1="820" x2="850" y2="1360" stroke="#C8102E" />
+        <line id="sideB" x1="850" y1="1360" x2="230" y2="1360" stroke="#C8102E" />
+        <line id="sideL" x1="230" y1="1360" x2="540" y2="820" stroke="#C8102E" />
+      </g>
+    </g>
+    <g id="watch">
+      <circle cx="540" cy="1180" r="230" fill="#0E1E44" stroke="#FFFFFF" stroke-width="22" />
+      <rect x="505" y="890" width="70" height="44" rx="10" fill="#FFFFFF" />
+      <rect x="525" y="925" width="30" height="30" fill="#FFFFFF" />
+      <path id="watchArc" d="" fill="#C8102E" opacity="0.85" />
+      <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+        <line x1="540" y1="975" x2="540" y2="1005" /><line x1="745" y1="1180" x2="715" y2="1180" />
+        <line x1="540" y1="1385" x2="540" y2="1355" /><line x1="335" y1="1180" x2="365" y2="1180" />
+      </g>
+      <line id="watchHand" x1="540" y1="1180" x2="540" y2="1000" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+      <circle cx="540" cy="1180" r="20" fill="#FFFFFF" />
+    </g>
+  </svg>
+
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+
+  <!-- النصوص -->
+  <div id="texts">
+    <!-- 1 -->
+    <div class="tb" id="t1"><div class="l xl">فيه حاجات <span class="hot">بتولّع</span></div><div class="l lg">من غير ما تاخد بالك</div></div>
+    <!-- 2 -->
+    <div class="tb" id="t2a"><div class="l xxl hot">الشمس</div><div class="l lg">كرة نار ضخمة</div></div>
+    <div class="tb" id="t2b"><div class="l lg">سطحها حوالي</div><div class="l num" dir="ltr">5500</div><div class="l lg">درجة مئوية</div></div>
+    <div class="tb" id="t2c"><div class="l lg">وطاقتها أصل</div><div class="l lg">معظم الطاقة على الأرض</div></div>
+    <!-- 3 -->
+    <div class="tb" id="t3a"><div class="l lg">النار محتاجة</div><div class="l xl"><span class="pill">تلات حاجات</span></div></div>
+    <div class="lbl" id="lblHeat">حرارة</div>
+    <div class="lbl" id="lblFuel">وقود</div>
+    <div class="lbl" id="lblOxy">أكسجين</div>
+    <div class="tb" id="t3b"><div class="l lg">من غير واحدة منهم</div><div class="l xl"><span class="pill">مش بتشتعل</span></div></div>
+    <div class="tb" id="t3c"><div class="l lg">في الحرائق</div><div class="l xl"><span class="pill">الدخان</span> بيقتل</div><div class="l lg">أكتر من اللهب</div></div>
+    <div class="tb" id="t3d"><div class="l lg">والثواني الأولى</div><div class="l xl">هي اللي <span class="pill">بتفرق</span></div></div>
+    <!-- 4 -->
+    <div class="tb" id="t4a"><div class="l lg">من شرارة صغيرة…</div><div class="l xl">لحريقة في دقايق</div></div>
+    <div class="tb" id="t4b"><div class="l lg">الفرق بين شرارة وكارثة…</div><div class="l xxl"><span class="pill big">دقايق</span></div></div>
+  </div>
+
+  <!-- البراند -->
+  <div id="brand">
+    <img id="logo" src="assets/logo-hi.png" alt="" />
+    <div id="bname"><div class="n1">برج الأعالي</div><div class="n2">للأمن والسلامة</div></div>
+
+    <div class="panel" id="p1">
+      <div class="chips">
+        <span class="chip">تصميم</span><span class="chip">توريد</span><span class="chip">تركيب</span><span class="chip">صيانة</span>
+      </div>
+      <div class="ptxt">أنظمة مكافحة الحريق<br />والإنذار</div>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="card" id="c1"><div class="ct">حلول وفق كود البناء</div><div class="ct">السعودي <b dir="ltr">SBC</b> ومعايير <b dir="ltr">NFPA</b></div></div>
+      <div class="card" id="c2">
+        <svg viewBox="0 0 24 24" class="pin"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#C8102E"/></svg>
+        <div><div class="ct">تغطية جدة</div><div class="ct">وجميع مناطق المملكة</div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="btn red" id="cta1">اطلب عرض سعر</div>
+      <div class="or" id="ctaOr">أو</div>
+      <div class="btn white" id="cta2">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#C8102E" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.6 8.4c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.5 2.4.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.2 1.2-.8 1.6-.6.4-1.5.6-2.9 0-2.3-1-4-3-4.7-4.3-.6-1.2-.6-2.2-.5-3.7z" fill="#C8102E"/></svg>
+        <span>تواصل واتساب</span>
+      </div>
+      <div class="phone" id="phone" dir="ltr">+966 56 163 7871</div>
+    </div>
+
+    <div id="endcard">
+      <img src="assets/logo-hi.png" alt="" class="endlogo" />
+      <div class="n1">برج الأعالي</div>
+      <div class="n2">للأمن والسلامة</div>
+      <div class="url" dir="ltr">burjalaali.com</div>
+    </div>
+  </div>
+
+  <div id="hud"></div>
+</div>
+
+<script src="src/anim.js"></script>
+<script src="src/fx.js"></script>
+<script src="src/timeline.js"></script>
+</body>
+</html>
