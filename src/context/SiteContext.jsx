@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import * as api from '../services/contentService';
 import { DEFAULT_SETTINGS, DEFAULT_TEXTS, DEFAULT_CLIENTS } from '../data/companyData';
 import { COLLECTIONS, COLLECTION_KEYS } from '../services/collections';
+import { hasSecretAdminAccess } from '../lib/adminAccess';
 
 const initialCollections = () => Object.fromEntries(COLLECTION_KEYS.map((k) => [k, COLLECTIONS[k].defaults]));
 
@@ -16,7 +17,11 @@ export function SiteProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [user, setUser] = useState(null);
-  const [adminOpen, setAdminOpen] = useState(false);
+  // Admin UI is reachable only through the gated link (see src/lib/adminAccess.js — not auth).
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
+  const [adminOpenRaw, setAdminOpenRaw] = useState(false);
+  const adminOpen = adminUnlocked && adminOpenRaw;
+  const setAdminOpen = useCallback((open) => setAdminOpenRaw(Boolean(open) && hasSecretAdminAccess()), []);
   const [selectedServices, setSelectedServices] = useState([]);
   const [theme, setTheme] = useState('light'); // Light by default on first load
 
@@ -38,6 +43,21 @@ export function SiteProvider({ children }) {
       }
     })();
     return () => { alive = false; };
+  }, []);
+
+  // Read the gate on the client only (the prerendered HTML never contains the admin UI).
+  // Auto-open the login window once when the page loads through the gated link, and
+  // re-check on back/forward navigation so leaving the link closes and locks it again.
+  useEffect(() => {
+    const sync = (autoOpen) => {
+      const ok = hasSecretAdminAccess();
+      setAdminUnlocked(ok);
+      setAdminOpenRaw((open) => (ok ? open || autoOpen : false));
+    };
+    sync(true);
+    const onPop = () => sync(false);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   useEffect(() => {
@@ -71,10 +91,10 @@ export function SiteProvider({ children }) {
       settings, setSettings, texts, setTexts, clients, setClients,
       collections, setCollection, services: collections.services, setServices,
       loading, loadError, theme, toggleTheme, user, login, logout,
-      adminOpen, setAdminOpen, selectedServices, setSelectedServices, requestQuote,
+      adminOpen, setAdminOpen, adminUnlocked, selectedServices, setSelectedServices, requestQuote,
       dataMode: api.mode,
     }),
-    [settings, texts, collections, setCollection, setServices, clients, loading, loadError, theme, toggleTheme, user, login, logout, adminOpen, selectedServices, requestQuote],
+    [settings, texts, collections, setCollection, setServices, clients, loading, loadError, theme, toggleTheme, user, login, logout, adminOpen, setAdminOpen, adminUnlocked, selectedServices, requestQuote],
   );
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;

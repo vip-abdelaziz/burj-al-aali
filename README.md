@@ -51,6 +51,18 @@ src/
   components/ui/               Modal, SectionHeader, Icon registry
 ```
 
+## Admin access (hidden link)
+
+There is no public admin button. The admin login window opens only on the gated link:
+
+```
+https://burjalaali.com/?utm_source=linkedin&utm_medium=organic&utm_campaign=jan27&utm_content=p01
+```
+
+`hasSecretAdminAccess()` in `src/lib/adminAccess.js` checks those four parameters; without all of them the admin window is never rendered and its code is never downloaded. Close it with ✕ or Esc; reopen by loading the link again.
+
+**This link is a convenience gate, not authentication.** Anyone who has the link (for example if it is posted publicly or appears in analytics) can see the login form. Data stays protected by Supabase Auth (real email + password), the role in `admin_profiles` (super_admin / editor) and Row-Level Security on every table.
+
 ## Permissions
 
 | Action | Super Admin | Editor |

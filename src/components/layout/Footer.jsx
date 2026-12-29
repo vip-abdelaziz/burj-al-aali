@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Lock } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from '../brand/Logo';
 import { COMPLIANCE } from '../../data/companyData';
 import { useSite } from '../../context/SiteContext';
@@ -19,7 +19,7 @@ const FOOTER_LINKS = [
 ];
 
 export default function Footer() {
-  const { settings, texts, setAdminOpen } = useSite();
+  const { settings, texts } = useSite();
   const year = new Date().getFullYear();
   return (
     <footer className="bg-navy-900 text-slate-300 dark:bg-[#0B1120]">
@@ -51,9 +51,6 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <p>© {year} {settings.nameAr} — <a href={`https://${settings.domain}`} className="hover:text-slate-300" dir="ltr">{settings.domain}</a>. جميع الحقوق محفوظة.</p>
           <p className="hidden md:block">أعمالنا مطابقة لاشتراطات الدفاع المدني والكود السعودي SBC ومعايير NFPA.</p>
-          <button onClick={() => setAdminOpen(true)} className="inline-flex items-center gap-1 text-slate-600 transition hover:text-slate-300">
-            <Lock className="h-3 w-3" /> دخول الإدارة
-          </button>
         </div>
       </div>
     </footer>
