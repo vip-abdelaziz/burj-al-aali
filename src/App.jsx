@@ -20,7 +20,7 @@ import CtaBand from './components/sections/CtaBand';
 import QuoteForm from './components/sections/QuoteForm';
 import Contact from './components/sections/Contact';
 
-// The dashboard code is loaded only when the admin window opens (gated link, see
+// The dashboard code is loaded only when the admin window opens (on /dashboard, see
 // src/lib/adminAccess.js), so regular visitors never download it.
 const AdminPortal = lazy(() => import('./components/admin/AdminPortal'));
 

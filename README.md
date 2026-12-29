@@ -51,17 +51,17 @@ src/
   components/ui/               Modal, SectionHeader, Icon registry
 ```
 
-## Admin access (hidden link)
+## Admin access (/dashboard)
 
-There is no public admin button. The admin login window opens only on the gated link:
+There is no public admin button. The admin login window opens only at:
 
 ```
-https://burjalaali.com/?utm_source=linkedin&utm_medium=organic&utm_campaign=jan27&utm_content=p01
+https://burjalaali.com/dashboard
 ```
 
-`hasSecretAdminAccess()` in `src/lib/adminAccess.js` checks those four parameters; without all of them the admin window is never rendered and its code is never downloaded. Close it with ✕ or Esc; reopen by loading the link again.
+`isAdminPath()` in `src/lib/adminAccess.js` checks the path; anywhere else the admin window is never rendered and its code is never downloaded. Closing it (✕ or Esc) takes the address back to `/`; visit `/dashboard` again to reopen. `/dashboard` is excluded from search engines (`robots.txt` Disallow + `X-Robots-Tag: noindex` in `public/_headers`).
 
-**This link is a convenience gate, not authentication.** Anyone who has the link (for example if it is posted publicly or appears in analytics) can see the login form. Data stays protected by Supabase Auth (real email + password), the role in `admin_profiles` (super_admin / editor) and Row-Level Security on every table.
+**This path is a convenience entry, not authentication.** Anyone who types it sees the login form. Data stays protected by Supabase Auth (real email + password), the role in `admin_profiles` (super_admin / editor) and Row-Level Security on every table.
 
 ## Permissions
 

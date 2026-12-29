@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import * as api from '../services/contentService';
 import { DEFAULT_SETTINGS, DEFAULT_TEXTS, DEFAULT_CLIENTS } from '../data/companyData';
 import { COLLECTIONS, COLLECTION_KEYS } from '../services/collections';
-import { hasSecretAdminAccess } from '../lib/adminAccess';
+import { isAdminPath } from '../lib/adminAccess';
 
 const initialCollections = () => Object.fromEntries(COLLECTION_KEYS.map((k) => [k, COLLECTIONS[k].defaults]));
 
@@ -17,11 +17,20 @@ export function SiteProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [user, setUser] = useState(null);
-  // Admin UI is reachable only through the gated link (see src/lib/adminAccess.js — not auth).
+  // Admin UI is reachable only on /dashboard (see src/lib/adminAccess.js — not auth).
   const [adminUnlocked, setAdminUnlocked] = useState(false);
   const [adminOpenRaw, setAdminOpenRaw] = useState(false);
   const adminOpen = adminUnlocked && adminOpenRaw;
-  const setAdminOpen = useCallback((open) => setAdminOpenRaw(Boolean(open) && hasSecretAdminAccess()), []);
+  const setAdminOpen = useCallback((open) => {
+    if (open) { setAdminOpenRaw(isAdminPath()); return; }
+    setAdminOpenRaw(false);
+    // Closing the window leaves /dashboard: the address goes back to the home page and the
+    // admin entry locks again (reopen by visiting /dashboard).
+    if (isAdminPath()) {
+      window.history.replaceState(window.history.state, '', `/${window.location.search}${window.location.hash}`);
+      setAdminUnlocked(false);
+    }
+  }, []);
   const [selectedServices, setSelectedServices] = useState([]);
   const [theme, setTheme] = useState('light'); // Light by default on first load
 
@@ -45,17 +54,17 @@ export function SiteProvider({ children }) {
     return () => { alive = false; };
   }, []);
 
-  // Read the gate on the client only (the prerendered HTML never contains the admin UI).
-  // Auto-open the login window once when the page loads through the gated link, and
-  // re-check on back/forward navigation so leaving the link closes and locks it again.
+  // Read the path on the client only (the prerendered HTML never contains the admin UI).
+  // On /dashboard the login window opens by itself; back/forward navigation re-checks the
+  // path, so leaving /dashboard closes and locks it again.
   useEffect(() => {
-    const sync = (autoOpen) => {
-      const ok = hasSecretAdminAccess();
+    const sync = () => {
+      const ok = isAdminPath();
       setAdminUnlocked(ok);
-      setAdminOpenRaw((open) => (ok ? open || autoOpen : false));
+      setAdminOpenRaw(ok);
     };
-    sync(true);
-    const onPop = () => sync(false);
+    sync();
+    const onPop = () => sync();
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
